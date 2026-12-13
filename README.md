@@ -102,9 +102,10 @@ Kodet QR veç e veç: `vizitka/qr-blerimbala.svg` (vektor, për shtyp), `qr-bler
 
 ## Emblema (vula e rrumbullakët)
 
-`emblema/`: vula e avokatit në stilin e vizitkës (navy, blu e zbehtë, Amagro + Archivo): kolonat e gjykatës, monogrami BB me peshore, dafina, "LL.M. Blerim Bala".
+`emblema/`: vula e avokatit në stilin e vizitkës (navy, blu e zbehtë, Amagro + Archivo): kolonat e gjykatës me Zonjën e Drejtësisë (peshore dhe shpatë) në mes, dafina, monogrami BB poshtë, "LL.M. Blerim Bala".
 
 - `emblema-me-kontakte.svg / .png / .pdf`: me dy telefonat dhe emailin, për rrjete sociale, ngjitëse (sticker) ose vulë.
 - `emblema.svg / .png / .pdf`: pa kontakte ("Avokat · Prishtinë · Kosovë"), si logo.
 - PNG: 2000 × 2000 px, sfond transparent. PDF: 100 × 100 mm, për shtyp.
+- Për ta ndryshuar: redakto `emblema/burimi/gjenero.py` (figura e Drejtësisë është te `justitia.py`) dhe ekzekuto `python3 emblema/burimi/gjenero.py`; PNG/PDF rigjenerohen nga SVG-të.
 - SVG-të marrin fontet nga `assets/fonts/` dhe monogramin nga `emblema/bb-krem.png`; përdori brenda repo-s ose përdor PNG/PDF jashtë saj.
