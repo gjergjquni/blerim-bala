@@ -756,3 +756,8 @@ html, body, .panel, .hdr, .foot, .stage { transition: background-color .6s var(-
 html.light .mode-btn .i-sun { transform: none; opacity: 1; }
 html.light .mode-btn .i-moon { transform: translateY(-140%) rotate(90deg); opacity: 0; }
 .menu-foot .mode-btn { width: 44px; height: 44px; }
+
+.addr-note { display: block; margin-top: 6px; font-size: .86em; font-weight: 400; color: var(--soft); }
+.facts dd a[href^="tel"] { white-space: nowrap; }
+.facts dd a[href^="mailto"] { overflow-wrap: anywhere; }
+.map iframe { display: block; border: 1px solid var(--line); }

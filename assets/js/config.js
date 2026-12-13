@@ -28,20 +28,31 @@ window.SITE_CONFIG = {
     name: "Blerim Bala",
     city: "Prishtinë",
     country: "Kosovë",
-    // Confirmed by the client brief: the office is near the main city square.
-    // Replace with the exact street address once confirmed.
-    address: { sq: "", en: "" },
+    // Confirmed by the client.
+    address: {
+      sq: "Rruga Qamil Hoxha, Hyrja nr. 5, Kati i dytë, nr. 5, Prishtinë",
+      en: "Qamil Hoxha Street, Entrance no. 5, Second floor, no. 5, Prishtina"
+    },
+    // Landmark shown under the address
+    addressNote: {
+      sq: "Në ndërtesën ku ndodhet Inspektorati Qendror i Punës",
+      en: "In the building of the Central Labour Inspectorate"
+    },
     licenseNumber: "" // e.g. number in the Kosovo Bar Association register
   },
 
   contact: {
-    phone: "",          // display format, e.g. "+383 44 000 000"
-    phoneHref: "",      // dial format, e.g. "+38344000000"
-    email: "",          // professional e-mail
+    // Confirmed by the client. display = how it is shown, href = how it is dialled
+    phones: [
+      { display: "+383 45 743 743", href: "+38345743743" },
+      { display: "+383 46 100 500", href: "+38346100500" }
+    ],
+    email: "avokatblerimbala@gmail.com",
     hours: { sq: "", en: "" }, // e.g. "E hënë – e premte, 09:00 – 17:00"
     // Google Maps "Embed a map" iframe src: add once the address is verified
-    mapEmbedUrl: "",
-    mapLinkUrl: ""
+    // Pin placed by street search; check it lands on the right building.
+    mapEmbedUrl: "https://www.google.com/maps?q=Rruga+Qamil+Hoxha+5,+Prishtin%C3%AB,+Kosovo&z=17&output=embed",
+    mapLinkUrl: "https://www.google.com/maps/search/?api=1&query=Rruga+Qamil+Hoxha+5%2C+Prishtin%C3%AB%2C+Kosovo"
   },
 
   /* Contact form. No backend is connected yet.

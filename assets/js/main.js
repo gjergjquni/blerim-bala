@@ -336,8 +336,13 @@
   }
 
   function renderContact() {
-    var c = C.contact, addr = L(C.person.address) || t("contact.officeLine"), rows = [["contact.office", esc(addr)]];
-    var tel = c.phone ? '<a href="tel:' + esc(c.phoneHref || c.phone.replace(/\s+/g, "")) + '">' + esc(c.phone) + "</a>" : "";
+    var c = C.contact, addr = L(C.person.address) || t("contact.officeLine");
+    var note = L(C.person.addressNote);
+    var rows = [["contact.office", esc(addr) + (note ? '<span class="addr-note">' + esc(note) + "</span>" : "")]];
+    var phones = (c.phones || []).filter(function (p) { return p && p.display; });
+    var tel = phones.map(function (p) {
+      return '<a href="tel:' + esc(p.href || p.display.replace(/\s+/g, "")) + '">' + esc(p.display) + "</a>";
+    }).join("<br>");
     var mail = c.email ? '<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a>" : "";
     if (tel || C.previewMode) rows.push(["contact.phone", tel || pending()]);
     if (mail || C.previewMode) rows.push(["contact.email", mail || pending()]);
@@ -353,7 +358,7 @@
     } else map.innerHTML = "";
 
     var f = ["<li>" + esc(addr) + "</li>"];
-    if (tel) f.push("<li>" + tel + "</li>");
+    phones.forEach(function (p) { f.push('<li><a href="tel:' + esc(p.href || p.display.replace(/\s+/g, "")) + '">' + esc(p.display) + "</a></li>"); });
     if (mail) f.push("<li>" + mail + "</li>");
     if (!tel && !mail && C.previewMode) f.push("<li>" + pending() + "</li>");
     $("#footer-contact").innerHTML = f.join("");
