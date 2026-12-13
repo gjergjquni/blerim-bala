@@ -124,6 +124,7 @@ Kodet QR veç e veç: `vizitka/qr-blerimbala.svg` (vektor, për shtyp), `qr-bler
 
 `banner/`: baneri i klientit në të njëjtin format (1600 × 356, raporti 4.49 : 1), me ngjyra të njëtrajtshme ari mbi të zezë dhe www.blerimbala.org.
 
+- `final reklame.pdf`: versioni final për shtyp, në të njëjtin format (faqe 423 × 94 mm, vektor; shtypshkronja e zmadhon pa humbje teksti).
 - `blerim-bala-baner.png` / `.jpg`: 6400 × 1424 px (4 herë formati origjinal).
 - `drejtesia-banner.png`: figura e Drejtësisë e ngjyrosur në ar, me sfond transparent.
 - `index.html`: burimi; për ndryshime redakto këtë dhe bëj sërish pamjen me `deviceScaleFactor: 4`.

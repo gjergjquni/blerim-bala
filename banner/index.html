@@ -9,6 +9,7 @@
   @font-face { font-family: "Archivo"; src: url("../assets/fonts/archivo-latin-standard-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-stretch: 62% 125%; font-display: block; }
 
   :root { --gold: #D9B65C; }
+  @page { size: 1600px 356px; margin: 0; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { background: #000; }
 
@@ -21,13 +22,14 @@
   /* gold frame: thick outer bar and a thin inner line, top and bottom */
   .bar { position: absolute; left: 0; right: 0; height: 6px; background: var(--gold); }
   .bar.t { top: 14px; } .bar.b { bottom: 14px; }
-  .hair { position: absolute; left: 0; right: 0; height: 1.5px; background: var(--gold); opacity: .55; }
+  /* solid colours instead of opacity, so every PDF viewer and RIP shows them the same */
+  .hair { position: absolute; left: 0; right: 0; height: 1.5px; background: #7C6837; }
   .hair.t { top: 27px; } .hair.b { bottom: 27px; }
 
   .fig { position: absolute; left: 96px; top: 30px; height: 296px; display: block; }
 
   .center {
-    position: absolute; left: 400px; width: 560px; top: 0; bottom: 0;
+    position: absolute; left: 372px; width: 560px; top: 0; bottom: 0;
     display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
   }
   .avokat { font: 700 62px/1 "Amagro", serif; letter-spacing: .06em; }
@@ -35,14 +37,14 @@
   .name { margin-top: 22px; font: 700 64px/1 "Amagro", serif; letter-spacing: .02em; white-space: nowrap; }
   .name small { font-size: .62em; letter-spacing: .02em; }
 
-  .divider { position: absolute; left: 1010px; top: 82px; bottom: 82px; width: 1.5px; background: var(--gold); opacity: .45; }
+  .divider { position: absolute; left: 972px; top: 82px; bottom: 82px; width: 1.5px; background: #6A5830; }
 
-  .contact { position: absolute; left: 1062px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 15px; }
+  .contact { position: absolute; left: 1014px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
   .line { display: flex; align-items: center; gap: 16px; }
   .ic { width: 44px; height: 44px; flex: none; border: 1.5px solid var(--gold); border-radius: 50%; display: grid; place-items: center; }
   .ic svg { width: 22px; height: 22px; }
   .phones { font: 700 34px/1.18 "Archivo"; letter-spacing: .01em; }
-  .small { font: 500 25px/1 "Archivo"; letter-spacing: .01em; }
+  .small { font: 500 31px/1 "Archivo"; letter-spacing: .005em; }
 </style>
 </head>
 <body>
