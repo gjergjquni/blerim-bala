@@ -320,15 +320,15 @@ ul, ol { padding: 0; list-style: none; }
   bottom: 0;
   /* ~36–40% of the viewport width, capped by height so the head sits
      ~30–40% down the viewport */
-  width: min(39vw, calc((100svh - var(--header-h)) * .70 * 1.045), 760px);
+  width: min(39vw, calc((100svh - var(--header-h)) * .74), 780px);
   z-index: 1;
   pointer-events: none;
 }
 .hero-portrait img { width: 100%; height: auto; }
 .hero-portrait::after {
   /* soft ground so the cut-out reads as anchored, not pasted */
-  content: ""; position: absolute; left: -10%; right: -10%; bottom: 0; height: 18%;
-  background: linear-gradient(to top, rgba(228, 225, 220, .55), rgba(228, 225, 220, 0));
+  content: ""; position: absolute; left: -10%; right: -10%; bottom: 0; height: 10%;
+  background: linear-gradient(to top, rgba(228, 225, 220, .4), rgba(228, 225, 220, 0));
 }
 
 .hero-foot {

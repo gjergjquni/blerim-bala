@@ -41,7 +41,7 @@ Nëse Amagro është i instaluar në kompjuterin e vizitorit, ai përdoret autom
 
 ## Portreti
 
-`assets/img/blerim-bala-portrait.png` (+ `.webp`, `-600.webp`) — bardh e zi, pa sfond.
+`assets/img/blerim-bala-portrait.png` (+ `.webp`, `-600.webp`) — bardh e zi, pa sfond, nga origjinali `blerim-bala-original.png` (1254×1254).
 Për ta zëvendësuar me foto më cilësore, ruaj PNG-në e re me sfond transparent me të njëjtin emër
 dhe rigjenero WebP-të.
 
