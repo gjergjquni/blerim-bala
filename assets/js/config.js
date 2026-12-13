@@ -49,7 +49,11 @@ window.SITE_CONFIG = {
      function) to enable real submissions. Until then the form validates
      but honestly tells the visitor it is not yet connected. */
   form: {
-    endpoint: "" // e.g. "https://formspree.io/f/xxxxxxx"
+    endpoint: "", // e.g. "https://formspree.io/f/xxxxxxx"
+    /* WhatsApp number (international format, digits only). When set, the
+       form opens WhatsApp with the request already written; the visitor
+       presses Send there. Leave "" to switch this off. */
+    whatsapp: "38344697233"
   },
 
   /* Profile facts. Leave empty until confirmed. Each value is { sq, en }. */
@@ -205,6 +209,14 @@ window.SITE_I18N = {
     "form.privacyLink": "Politika e privatësisë",
     "form.consent": "Pajtohem që të dhënat e mia të përdoren për t'u kontaktuar.",
     "form.submit": "Dërgo kërkesën",
+    "form.submitWa": "Dërgo në WhatsApp",
+    "form.waOpened": "U hap WhatsApp me kërkesën tuaj të shkruar. Shtypni \"Dërgo\" në WhatsApp që mesazhi të arrijë te avokati.",
+    "form.waTitle": "Kërkesë për konsultë (nga faqja e internetit)",
+    "form.waName": "Emri",
+    "form.waEmail": "Email",
+    "form.waPhone": "Telefoni",
+    "form.waArea": "Fusha",
+    "form.waMessage": "Mesazhi",
     "form.sending": "Duke dërguar…",
     "form.ok": "Faleminderit. Kërkesa juaj u dërgua — do t'ju kontaktojmë së shpejti.",
     "form.fail": "Kërkesa nuk u dërgua. Ju lutemi provoni përsëri ose na telefononi.",
@@ -302,6 +314,14 @@ window.SITE_I18N = {
     "form.privacyLink": "Privacy policy",
     "form.consent": "I agree that my data may be used to contact me.",
     "form.submit": "Send request",
+    "form.submitWa": "Send via WhatsApp",
+    "form.waOpened": "WhatsApp has opened with your request written out. Press \"Send\" in WhatsApp so the message reaches the attorney.",
+    "form.waTitle": "Consultation request (from the website)",
+    "form.waName": "Name",
+    "form.waEmail": "Email",
+    "form.waPhone": "Phone",
+    "form.waArea": "Area",
+    "form.waMessage": "Message",
     "form.sending": "Sending…",
     "form.ok": "Thank you. Your request has been sent — we will contact you shortly.",
     "form.fail": "Your request could not be sent. Please try again or call us.",

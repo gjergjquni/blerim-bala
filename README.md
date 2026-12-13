@@ -59,6 +59,12 @@ fjala, nënteksti dhe nuanca e navy-t). Portreti vendoset gjithmonë poshtë fja
 Për ta zëvendësuar me foto më cilësore, ruaj PNG-në e re me sfond transparent me të njëjtin emër
 dhe rigjenero WebP-të.
 
+## Formulari → WhatsApp
+
+Te `config.js` → `form.whatsapp: "38344697233"`. Pas kontrollit të fushave, formulari hap WhatsApp
+(`wa.me`) me kërkesën e shkruar (emri, email, telefoni, fusha, mesazhi); vizitori shtyp *Dërgo* në WhatsApp.
+Për ta çaktivizuar, lëre `""` — atëherë përdoret `form.endpoint` (p.sh. Formspree) nëse është vendosur.
+
 ## `previewMode`
 
 Në `config.js`, `previewMode: true` shfaq shënime diskrete "Në pritje të konfirmimit" për të dhënat që mungojnë.

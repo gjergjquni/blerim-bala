@@ -354,9 +354,29 @@
     return ok;
   }
   function status(k, err) { statusEl.hidden = false; statusEl.textContent = t(k); statusEl.classList.toggle("is-error", !!err); }
+  var WA = String(C.form.whatsapp || "").replace(/\D/g, "");
+  if (WA) $('button[type="submit"] .btn-label', form).setAttribute("data-i18n", "form.submitWa");
+  function whatsappText() {
+    var el = form.elements, area = el.area.value;
+    if (area === "other") area = t("form.areaOther");
+    var rows = [t("form.waTitle"), "",
+      t("form.waName") + ": " + el.name.value.trim(),
+      t("form.waEmail") + ": " + el.email.value.trim()];
+    if (el.phone.value.trim()) rows.push(t("form.waPhone") + ": " + el.phone.value.trim());
+    if (area) rows.push(t("form.waArea") + ": " + area);
+    rows.push("", t("form.waMessage") + ":", el.message.value.trim());
+    return rows.join("\n");
+  }
   form.addEventListener("submit", function (e) {
     e.preventDefault(); statusEl.hidden = true;
     if (!validate()) return;
+    if (WA) {
+      var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(whatsappText());
+      var w = window.open(url, "_blank");
+      if (w) { try { w.opener = null; } catch (err) {} } else location.href = url;
+      status("form.waOpened");
+      return;
+    }
     if (!C.form.endpoint) { status("form.notConnected", true); return; }
     var btn = $('button[type="submit"]', form), lbl = $(".btn-label", btn);
     btn.disabled = true; lbl.textContent = t("form.sending");
