@@ -100,11 +100,15 @@
       font: 500 2.1cqw/1 var(--sans); letter-spacing: .3em; text-transform: uppercase;
       color: rgba(255,255,255,.72);
     }
-    .front .section {
+    .front .hook {
       position: absolute; right: 7.5cqw; top: 11cqh; text-align: right;
-      font: 400 1.9cqw/1.6 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: rgba(169,193,214,.75);
+      font: 700 4.6cqw/1.02 var(--display); letter-spacing: .01em; color: #fff;
     }
-    .front .section b { display: block; font: 700 6cqw/1 var(--display); letter-spacing: 0; color: rgba(169,193,214,.9); }
+    .front .hook span { display: block; }
+    .front .hook span + span { color: var(--accent); }
+    .front .hook::before {
+      content: ""; display: block; width: 7cqw; height: 1px; margin: 0 0 2.6cqh auto; background: var(--accent);
+    }
 
     /* ---------- BACK ---------- */
     .back { background: var(--paper); color: var(--ink); }
@@ -177,7 +181,7 @@
         <div class="ghost" aria-hidden="true">BALA</div>
         <div class="inner">
           <div class="logo" role="img" aria-label="Logoja BB"></div>
-          <p class="section" aria-hidden="true"><b>§</b>Lex · Fides</p>
+          <p class="hook"><span>Në anën tuaj.</span><span>Deri në fund.</span></p>
           <div class="rule"></div>
           <h1 class="name"><span>Blerim</span><span class="last">Bala</span></h1>
           <p class="role">Avokat &nbsp;·&nbsp; Prishtinë</p>
