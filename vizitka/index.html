@@ -169,6 +169,10 @@
               transform: none; backface-visibility: visible; break-after: page;
               -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .face::after { display: none; }
+      /* PDF viewers render semi-transparent gradients and filters unevenly (pink tint): use opaque colours only */
+      .front::before, .back::before, .front .logo::after { display: none; }
+      .front { background: radial-gradient(90% 120% at 100% 100%, #1B3046 0%, #17293C 30%, #142536 55%, #0F1D2B 100%); }
+      .front .rule { background: #A9C1D6; opacity: .5; }
       .inner { inset: 3mm; }
     }
   </style>
