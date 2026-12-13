@@ -33,6 +33,11 @@ window.SITE_CONFIG = {
       sq: "Rruga Qamil Hoxha, Hyrja nr. 5, Kati i dytë, nr. 5, Prishtinë",
       en: "Qamil Hoxha Street, Entrance no. 5, Second floor, no. 5, Prishtina"
     },
+    // Same address, split for the card shown on the map
+    addressCard: {
+      sq: { street: "Rruga Qamil Hoxha", detail: "Hyrja nr. 5 · Kati i dytë · Nr. 5", city: "Prishtinë" },
+      en: { street: "Qamil Hoxha Street", detail: "Entrance 5 · Second floor · No. 5", city: "Prishtina" }
+    },
     // Landmark shown under the address
     addressNote: {
       sq: "Në ndërtesën ku ndodhet Inspektorati Qendror i Punës",
@@ -48,11 +53,16 @@ window.SITE_CONFIG = {
       { display: "+383 46 100 500", href: "+38346100500" }
     ],
     email: "avokatblerimbala@gmail.com",
-    hours: { sq: "", en: "" }, // e.g. "E hënë – e premte, 09:00 – 17:00"
+    hours: { sq: "E hënë – e shtunë, 09:00 – 18:00", en: "Monday – Saturday, 09:00 – 18:00" }, // e.g. "E hënë – e premte, 09:00 – 17:00"
     // Google Maps "Embed a map" iframe src: add once the address is verified
-    // Pin placed by street search; check it lands on the right building.
+    // Exact pin: when the coordinates of the office are known, put them in
+    // mapLat / mapLng and the embedded map centres on that point.
+    mapLat: "",
+    mapLng: "",
+    // Fallback while the coordinates are missing: street search.
     mapEmbedUrl: "https://www.google.com/maps?q=Rruga+Qamil+Hoxha+5,+Prishtin%C3%AB,+Kosovo&z=17&output=embed",
-    mapLinkUrl: "https://www.google.com/maps/search/?api=1&query=Rruga+Qamil+Hoxha+5%2C+Prishtin%C3%AB%2C+Kosovo"
+    // The client's own Google Maps link (exact location of the office).
+    mapLinkUrl: "https://maps.app.goo.gl/SVSrJnusdA424hBd6"
   },
 
   /* Contact form. No backend is connected yet.
@@ -64,7 +74,7 @@ window.SITE_CONFIG = {
     /* WhatsApp number (international format, digits only). When set, the
        form opens WhatsApp with the request already written; the visitor
        presses Send there. Leave "" to switch this off. */
-    whatsapp: "38344697233"
+    whatsapp: "38346100500"
   },
 
   /* Profile facts. Leave empty until confirmed. Each value is { sq, en }. */
@@ -152,6 +162,8 @@ window.SITE_I18N = {
     "nav.practiceLong": "Fushat e praktikës",
     "nav.publications": "Publikime",
     "nav.location": "Lokacioni",
+    "map.label": "Zyra",
+    "map.directions": "Merr udhëzimet",
     "mode.toLight": "Kalo në pamjen e ndritshme",
     "mode.toDark": "Kalo në pamjen e errët",
     "nav.contact": "Kontakti",
@@ -262,6 +274,8 @@ window.SITE_I18N = {
     "nav.practiceLong": "Practice areas",
     "nav.publications": "Publications",
     "nav.location": "Location",
+    "map.label": "The office",
+    "map.directions": "Get directions",
     "mode.toLight": "Switch to light mode",
     "mode.toDark": "Switch to dark mode",
     "nav.contact": "Contact",

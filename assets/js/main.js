@@ -281,7 +281,7 @@
       ["profile.education", L(C.profile.education)], ["profile.experience", L(C.profile.experience)],
       ["profile.qualifications", L(C.profile.qualifications)], ["profile.languages", L(C.profile.languages)],
       ["profile.memberships", L(C.profile.memberships)], ["profile.license", C.person.licenseNumber]
-    ].filter(function (r) { return r[1] || C.previewMode; });
+    ].filter(function (r) { return r[1]; }); /* unconfirmed facts are simply not shown */
     $("#profile-facts").innerHTML = rows.map(function (r) {
       return "<div><dt>" + esc(t(r[0])) + "</dt><dd>" + (r[1] ? esc(r[1]) : pending()) + "</dd></div>";
     }).join("");
@@ -338,7 +338,7 @@
   function renderContact() {
     var c = C.contact, addr = L(C.person.address) || t("contact.officeLine");
     var note = L(C.person.addressNote);
-    var rows = [["contact.office", esc(addr) + (note ? '<span class="addr-note">' + esc(note) + "</span>" : "")]];
+    var rows = [];
     var phones = (c.phones || []).filter(function (p) { return p && p.display; });
     var tel = phones.map(function (p) {
       return '<a href="tel:' + esc(p.href || p.display.replace(/\s+/g, "")) + '">' + esc(p.display) + "</a>";
@@ -350,9 +350,23 @@
     $("#contact-list").innerHTML = rows.map(function (r) { return "<div><dt>" + esc(t(r[0])) + "</dt><dd>" + r[1] + "</dd></div>"; }).join("");
 
     var map = $("#map");
-    if (c.mapEmbedUrl) {
-      map.innerHTML = '<iframe src="' + esc(c.mapEmbedUrl) + '" title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>' +
-        (c.mapLinkUrl ? '<p style="margin-top:14px"><a class="link-line" href="' + esc(c.mapLinkUrl) + '" target="_blank" rel="noopener">' + esc(t("contact.openMap")) + "</a></p>" : "");
+    var card = L(C.person.addressCard) || {};
+    var embed = (c.mapLat && c.mapLng)
+      ? "https://maps.google.com/maps?q=" + encodeURIComponent(c.mapLat + "," + c.mapLng) + "&z=18&output=embed"
+      : c.mapEmbedUrl;
+    if (embed) {
+      map.innerHTML =
+        '<div class="map-frame">' +
+          '<iframe src="' + esc(embed) + '" title="Google Maps: ' + esc(addr) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>' +
+        '</div>' +
+        '<div class="map-card">' +
+          '<p class="map-k"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2.4" fill="currentColor"/></svg>' + esc(t("map.label")) + "</p>" +
+          '<p class="map-street">' + esc(card.street || addr) + "</p>" +
+          (card.detail ? '<p class="map-detail">' + esc(card.detail) + "</p>" : "") +
+          (card.city ? '<p class="map-city">' + esc(card.city) + "</p>" : "") +
+          (note ? '<p class="map-note">' + esc(note) + "</p>" : "") +
+          (c.mapLinkUrl ? '<a class="map-btn" href="' + esc(c.mapLinkUrl) + '" target="_blank" rel="noopener"><span>' + esc(t("map.directions")) + '</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>' : "") +
+        "</div>";
     } else if (C.previewMode) {
       map.innerHTML = '<div class="map-pending"><strong>' + esc(t("contact.officeLine")) + "</strong><span>" + esc(t("contact.mapPending")) + "</span></div>";
     } else map.innerHTML = "";
