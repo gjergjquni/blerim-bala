@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vizitka | Blerim Bala, Avokat</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32">
+  <style>
+    @font-face { font-family: "Amagro"; src: url("../assets/fonts/amagro-bold.woff2") format("woff2"); font-weight: 700; font-display: block; }
+    @font-face { font-family: "Archivo"; src: url("../assets/fonts/archivo-latin-standard-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-stretch: 62% 125%; font-display: block;
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF; }
+    @font-face { font-family: "Archivo"; src: url("../assets/fonts/archivo-latin-ext-standard-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-stretch: 62% 125%; font-display: block;
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF; }
+
+    :root {
+      --navy: #142536; --navy-deep: #0F1D2B; --navy-lift: #1B3046; --navy-ink: #0B1621;
+      --accent: #A9C1D6; --paper: #F2EFE8; --ink: #142536;
+      --display: "Amagro", Georgia, serif;
+      --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+      --w: min(620px, 90vw);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      background: radial-gradient(120% 90% at 50% 0%, #182c40 0%, var(--navy-ink) 60%);
+      color: #fff; font-family: var(--sans);
+      display: grid; place-items: center; overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- Stage ---------- */
+    .stage { display: grid; justify-items: center; gap: 34px; perspective: 1600px; }
+    .card {
+      width: var(--w); aspect-ratio: 85 / 55; position: relative;
+      transform-style: preserve-3d; cursor: pointer; outline: none;
+      transform: rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) + var(--flip, 0deg)));
+      transition: transform .9s cubic-bezier(.22, .61, .36, 1);
+    }
+    .card.tracking { transition: transform .12s linear; }
+    .card.flipped { --flip: 180deg; }
+    .card:focus-visible .face { box-shadow: 0 0 0 2px var(--accent), 0 40px 80px -30px #000; }
+
+    .face {
+      position: absolute; inset: 0; border-radius: 14px; overflow: hidden;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden; container-type: size;
+      box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 50px 90px -40px #000, 0 18px 30px -18px rgba(0,0,0,.6);
+    }
+    .back { transform: rotateY(180deg); }
+    .inner { position: absolute; inset: 0; container-type: size; }
+
+    /* light that follows the pointer */
+    .face::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+      background: radial-gradient(55% 75% at var(--lx, 30%) var(--ly, 20%), rgba(255,255,255,.55), transparent 70%);
+      opacity: var(--glow, .5); transition: opacity .4s;
+    }
+
+    /* ---------- FRONT ---------- */
+    .front { background:
+      radial-gradient(90% 120% at 100% 100%, var(--navy-lift) 0%, transparent 60%),
+      linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%); }
+    /* paper grain */
+    .front::before, .back::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .09;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .back::before { opacity: .13; mix-blend-mode: multiply; }
+
+    .ghost {
+      position: absolute; right: -6cqw; bottom: -13cqh;
+      font: 700 52cqh/0.8 var(--display); letter-spacing: -.01em;
+      color: transparent; -webkit-text-stroke: .18cqw rgba(169, 193, 214, .22);
+      white-space: nowrap; user-select: none;
+    }
+    .front .logo {
+      position: absolute; left: 7.5cqw; top: 11cqh; height: 33cqh; aspect-ratio: 372 / 400;
+      background: url("../assets/img/logo-light.png") center / contain no-repeat;
+    }
+    /* metallic sheen across the logo */
+    .front .logo::after {
+      content: ""; position: absolute; inset: 0;
+      -webkit-mask: url("../assets/img/logo-light.png") center / contain no-repeat;
+              mask: url("../assets/img/logo-light.png") center / contain no-repeat;
+      background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.95) 48%, #A9C1D6 52%, transparent 70%);
+      background-size: 300% 100%; background-position: var(--sheen, 100%) 0; mix-blend-mode: overlay;
+    }
+    .front .rule {
+      position: absolute; left: 7.5cqw; right: 7.5cqw; top: 53cqh; height: 1px;
+      background: linear-gradient(90deg, rgba(169,193,214,.7), rgba(169,193,214,.1) 55%, transparent);
+    }
+    .front .name {
+      position: absolute; left: 7.5cqw; bottom: 17cqh;
+      font: 700 9.6cqw/0.86 var(--display); letter-spacing: .005em;
+    }
+    .front .name span { display: block; }
+    .front .name .last { color: var(--accent); }
+    .front .role {
+      position: absolute; left: 7.5cqw; bottom: 9.5cqh;
+      font: 500 2.1cqw/1 var(--sans); letter-spacing: .3em; text-transform: uppercase;
+      color: rgba(255,255,255,.72);
+    }
+    .front .section {
+      position: absolute; right: 7.5cqw; top: 11cqh; text-align: right;
+      font: 400 1.9cqw/1.6 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: rgba(169,193,214,.75);
+    }
+    .front .section b { display: block; font: 700 6cqw/1 var(--display); letter-spacing: 0; color: rgba(169,193,214,.9); }
+
+    /* ---------- BACK ---------- */
+    .back { background: var(--paper); color: var(--ink); }
+    .back .wm {
+      position: absolute; right: -4cqw; top: -18cqh;
+      font: 400 130cqh/1 Georgia, "Times New Roman", serif; color: rgba(20,37,54,.045); user-select: none;
+    }
+    .back .edge { position: absolute; left: 0; top: 0; bottom: 0; width: 2.2cqw; background: var(--navy); }
+    .back .head {
+      position: absolute; left: 9cqw; right: 7cqw; top: 9.5cqh;
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 4.5cqh; border-bottom: 1px solid rgba(20,37,54,.22);
+    }
+    .back .head .logo { height: 13cqh; aspect-ratio: 372 / 400; background: url("../assets/img/logo-dark.png") center / contain no-repeat; }
+    .back .head h2 { font: 700 3.4cqw/1 var(--display); letter-spacing: .02em; margin-left: 2.4cqw; margin-right: auto; }
+    .back .head small { font: 500 1.9cqw/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; opacity: .6; }
+
+    .articles { position: absolute; left: 9cqw; right: 7cqw; top: 33cqh; list-style: none; display: grid; gap: 4.6cqh; }
+    .articles li { display: grid; grid-template-columns: 19cqw 1fr; align-items: baseline; }
+    .articles .n {
+      font: 600 1.85cqw/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: rgba(20,37,54,.55);
+    }
+    .articles .n em { font-style: normal; font: 700 2cqw/1 var(--display); color: var(--ink); letter-spacing: 0; margin-right: .6cqw; }
+    .articles .v { font: 500 2.95cqw/1.35 var(--sans); font-stretch: 92%; }
+    .articles .v a { color: inherit; text-decoration: none; }
+    .articles .v .sep { color: rgba(20,37,54,.35); padding: 0 .8cqw; }
+
+    .fine {
+      position: absolute; left: 9cqw; right: 7cqw; bottom: 8cqh;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 4cqw;
+      font: 400 1.85cqw/1.45 var(--sans); color: rgba(20,37,54,.66);
+    }
+    .fine i { font-style: italic; font-family: Georgia, serif; font-size: 2cqw; }
+    .fine .areas { text-align: right; letter-spacing: .14em; text-transform: uppercase; font-size: 1.6cqw; max-width: 46cqw; }
+
+    /* ---------- Controls ---------- */
+    .controls { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .controls button {
+      font: 500 12px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase;
+      color: #fff; background: transparent; border: 1px solid rgba(169,193,214,.35);
+      padding: 14px 20px; border-radius: 999px; cursor: pointer; transition: background .25s, border-color .25s;
+    }
+    .controls button:hover { background: rgba(169,193,214,.12); border-color: var(--accent); }
+    .hint { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: rgba(169,193,214,.55); }
+
+    @media (prefers-reduced-motion: reduce) { .card, .card.tracking { transition: none; } }
+
+    /* ---------- PRINT: 85×55 mm + 3 mm bleed, one face per page ---------- */
+    @page { size: 91mm 61mm; margin: 0; }
+    @media print {
+      html, body { background: none; height: auto; overflow: visible; display: block; }
+      .controls, .hint { display: none; }
+      .stage { display: block; perspective: none; }
+      .card { width: 91mm; aspect-ratio: auto; transform: none !important; }
+      .face { position: relative; width: 91mm; height: 61mm; border-radius: 0; box-shadow: none;
+              transform: none; backface-visibility: visible; break-after: page;
+              -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .face::after { display: none; }
+      .inner { inset: 3mm; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="card" id="card" tabindex="0" role="button" aria-label="Vizitka e Blerim Balës. Shtyp për ta kthyer.">
+      <!-- FRONT -->
+      <section class="face front" aria-label="Ana e përparme">
+        <div class="ghost" aria-hidden="true">BALA</div>
+        <div class="inner">
+          <div class="logo" role="img" aria-label="Logoja BB"></div>
+          <p class="section" aria-hidden="true"><b>§</b>Lex · Fides</p>
+          <div class="rule"></div>
+          <h1 class="name"><span>Blerim</span><span class="last">Bala</span></h1>
+          <p class="role">Avokat &nbsp;·&nbsp; Prishtinë</p>
+        </div>
+      </section>
+
+      <!-- BACK -->
+      <section class="face back" aria-label="Ana e pasme">
+        <div class="wm" aria-hidden="true">§</div>
+        <div class="edge"></div>
+        <div class="inner">
+          <header class="head">
+            <div class="logo" aria-hidden="true"></div>
+            <h2>Blerim Bala</h2>
+            <small>Avokat</small>
+          </header>
+          <ol class="articles">
+            <li><span class="n"><em>1</em>Telefoni</span>
+              <span class="v"><a href="tel:+38345743743">+383 45 743 743</a><span class="sep">/</span><a href="tel:+38346100500">+383 46 100 500</a></span></li>
+            <li><span class="n"><em>2</em>Email</span>
+              <span class="v"><a href="mailto:avokatblerimbala@gmail.com">avokatblerimbala@gmail.com</a></span></li>
+            <li><span class="n"><em>3</em>Zyra</span>
+              <span class="v">Rr. Qamil Hoxha, Hyrja 5, Kati II, nr. 5<br>10000 Prishtinë, Kosovë</span></li>
+          </ol>
+          <footer class="fine">
+            <span><i>Dispozitë përfundimtare:</i><br>çdo bisedë mbetet konfidenciale.</span>
+            <span class="areas">Civile · Penale · Familjare · Pune<br>Tregtare · Pronësore · Kontrata</span>
+          </footer>
+        </div>
+      </section>
+    </div>
+
+    <div class="controls">
+      <button type="button" id="flip">Kthe kartën</button>
+      <button type="button" id="print">Shtyp / PDF</button>
+    </div>
+    <p class="hint">Lëvize miun mbi kartë · kliko për ta kthyer</p>
+  </main>
+
+  <script>
+    const card = document.getElementById("card");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const flip = () => card.classList.toggle("flipped");
+
+    card.addEventListener("click", flip);
+    card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
+    document.getElementById("flip").addEventListener("click", flip);
+    document.getElementById("print").addEventListener("click", () => window.print());
+
+    if (!reduce) {
+      card.addEventListener("pointermove", e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        const back = card.classList.contains("flipped");
+        card.classList.add("tracking");
+        card.style.setProperty("--ry", ((x - .5) * 16) + "deg");
+        card.style.setProperty("--rx", ((.5 - y) * 12) + "deg");
+        // light position is mirrored on the back face
+        card.style.setProperty("--lx", ((back ? 1 - x : x) * 100) + "%");
+        card.style.setProperty("--ly", (y * 100) + "%");
+        card.style.setProperty("--sheen", (100 - x * 100) + "%");
+        card.style.setProperty("--glow", .75);
+      });
+      card.addEventListener("pointerleave", () => {
+        card.classList.remove("tracking");
+        ["--rx", "--ry"].forEach(p => card.style.setProperty(p, "0deg"));
+        card.style.setProperty("--glow", .5);
+        card.style.setProperty("--sheen", "100%");
+      });
+      card.addEventListener("click", () => card.classList.remove("tracking"));
+    }
+  </script>
+</body>
+</html>

@@ -88,3 +88,8 @@ Para publikimit vendose `false`: çdo gjë e pakonfirmuar fshihet.
 - **Formulari i kontaktit**: vendos `form.endpoint` (p.sh. Formspree ose një funksion serverless në Vercel).
   Pa endpoint, formulari e validon kërkesën dhe i thotë vizitorit qartë se ajo **nuk** është dërguar.
 - **Harta**: iframe i Google Maps, sapo të konfirmohet adresa.
+
+## Vizitka
+
+`vizitka/index.html`: vizitka interaktive (kthehet me klik, anon sipas miut). Butoni *Shtyp / PDF* jep dy faqe
+85×55 mm me 3 mm bleed (91×61 mm), gati për shtypshkronjë. `vizitka/blerim-bala-vizitka.pdf` është i gjeneruar nga e njëjta faqe.
