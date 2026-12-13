@@ -35,13 +35,16 @@
   .row { display: flex; align-items: center; gap: 18px; font: 600 60px/1 "Archivo"; letter-spacing: .02em; }
   .row svg { width: 46px; height: 46px; flex: none; }
   .mail { font: 500 40px/1 "Archivo"; letter-spacing: .03em; }
-  .links { display: grid; justify-items: start; gap: 22px; margin-top: 10px; }
+  .links { display: grid; justify-items: center; gap: 22px; margin-top: 10px; }
   .mail svg { width: 40px; height: 40px; }
   .foot {
     position: absolute; top: 1622px; left: 0; right: 0;
-    display: flex; align-items: center; justify-content: center; gap: 26px;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 44px;
     font: 600 26px/1 "Archivo"; letter-spacing: .3em; text-transform: uppercase;
   }
+  /* BB sits in the exact centre; the trailing letter-spacing of "Prishtinë" is cancelled so both gaps match */
+  .foot span:first-child { justify-self: end; margin-right: -.3em; }
+  .foot span:last-child { justify-self: start; }
   .foot img { height: 74px; display: block; }
   .foot .rule { width: 80px; height: 2px; }
 </style>
@@ -72,9 +75,9 @@
     </div>
 
     <div class="foot">
-      <span class="g">Prishtinë</span><i class="rule"></i>
+      <span class="g">Prishtinë</span>
       <img src="bb-ari-njengjyre.png" alt="BB">
-      <i class="rule"></i><span class="g">Kosovë</span>
+      <span class="g">Kosovë</span>
     </div>
   </div>
 </body>
