@@ -6,48 +6,48 @@
   <title>Politika e privatësisë — Blerim Bala, Avokat</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <!-- <link rel="stylesheet" href="assets/css/amagro.css"> -->
   <link rel="stylesheet" href="assets/css/style.css">
   <style>
-    .legal { padding: 140px 0 120px; }
-    .legal .container { max-width: 900px; }
-    .legal h1 { font-size: clamp(38px, 5vw, 64px); line-height: 1.02; letter-spacing: -.03em; color: var(--navy); margin: 18px 0 40px; }
-    .legal h2 { font-size: 20px; color: var(--navy); margin: 40px 0 12px; letter-spacing: -.01em; }
-    .legal p { margin-bottom: 14px; max-width: 66ch; }
-    .legal .note { padding: 16px 18px; background: rgba(152,118,78,.09); border-left: 2px solid var(--bronze); font-size: 15px; }
-    .legal-head { position: absolute; top: 0; left: 0; right: 0; }
+    body { background: var(--platinum); }
+    .legal-hdr { position: static; color: var(--navy); border-bottom: 1px solid var(--navy); grid-template-columns: 1fr auto; }
+    .legal { padding: clamp(64px, 9vw, 140px) 0 120px; color: var(--graphite); }
+    .legal .wrap { max-width: 1100px; }
+    .legal .h2 { margin: 28px 0 48px; }
+    .legal h3 { font-size: 20px; font-weight: 850; font-stretch: 80%; text-transform: uppercase; color: var(--navy); margin: 40px 0 10px; }
+    .legal p { max-width: 68ch; margin-bottom: 12px; }
+    .legal .note { padding: 16px 18px; border: 1px solid var(--bronze); background: rgba(152,118,78,.08); font-size: 15px; }
+    .enter { position: fixed; inset: 0; z-index: 160; background: var(--navy); animation: enter-up .9s cubic-bezier(.76,0,.24,1) .1s forwards; }
+    @keyframes enter-up { to { transform: translateY(-101%); } }
+    @media (prefers-reduced-motion: reduce) { .enter { display: none; } }
   </style>
 </head>
 <body>
-  <header class="site-header legal-head">
-    <div class="header-inner">
-      <a class="wordmark" href="index.html" aria-label="Blerim Bala — Avokat, kryefaqja">
-        <span class="wordmark-text"><span class="wordmark-name">Blerim Bala</span><span class="wordmark-role">Avokat</span></span>
-      </a>
-      <a class="btn-text" href="index.html" style="height:auto">← Kryefaqja</a>
-    </div>
-    <div class="header-rule" aria-hidden="true"></div>
+  <div class="enter" aria-hidden="true"></div>
+  <header class="hdr legal-hdr">
+    <a class="hdr-brand" href="index.html" aria-label="Blerim Bala — Avokat, kryefaqja">
+      <span class="hdr-words"><span class="hdr-name">Blerim Bala</span><span class="hdr-role">Avokat</span></span>
+    </a>
+    <a class="link-line" href="index.html">← Kryefaqja</a>
   </header>
   <main class="legal">
-    <div class="container">
-      <p class="kicker"><span class="kicker-num">—</span><span>Dokument ligjor</span></p>
-      <h1>Politika e privatësisë</h1>
+    <div class="wrap">
+      <p class="tag"><b>(—)</b> Dokument ligjor</p>
+      <h1 class="h2">Politika e<br><em>privatësisë</em></h1>
       <p class="note">Draft. Ky tekst është shabllon dhe duhet të rishikohet e të miratohet nga avokati para publikimit, në përputhje me Ligjin për Mbrojtjen e të Dhënave Personale të Republikës së Kosovës.</p>
-
-      <h2>1. Kontrolluesi i të dhënave</h2>
+      <h3>1. Kontrolluesi i të dhënave</h3>
       <p>Blerim Bala, avokat, me zyrë në Prishtinë. Të dhënat e plota të kontaktit publikohen në faqen e kontaktit.</p>
-      <h2>2. Cilat të dhëna mblidhen</h2>
+      <h3>2. Cilat të dhëna mblidhen</h3>
       <p>Përmes formularit të kontaktit mblidhen vetëm të dhënat që ju i jepni vullnetarisht: emri dhe mbiemri, adresa e emailit, numri i telefonit (opsional), fusha e interesimit dhe mesazhi.</p>
-      <h2>3. Qëllimi</h2>
+      <h3>3. Qëllimi</h3>
       <p>Të dhënat përdoren vetëm për t'ju kthyer përgjigje dhe për të caktuar një konsultë. Ato nuk përdoren për marketing dhe nuk u jepen palëve të treta.</p>
-      <h2>4. Informacioni i ndjeshëm</h2>
+      <h3>4. Informacioni i ndjeshëm</h3>
       <p>Ju lutemi mos dërgoni detaje të ndjeshme të çështjes suaj përmes formularit. Dërgimi i një mesazhi nuk krijon marrëdhënie avokat–klient.</p>
-      <h2>5. Ruajtja</h2>
+      <h3>5. Ruajtja</h3>
       <p>Të dhënat ruhen vetëm për aq kohë sa është e nevojshme për qëllimin e mësipërm.</p>
-      <h2>6. Të drejtat tuaja</h2>
+      <h3>6. Të drejtat tuaja</h3>
       <p>Keni të drejtë të kërkoni qasje, korrigjim ose fshirje të të dhënave tuaja, si dhe të paraqisni ankesë në Agjencinë për Informim dhe Privatësi.</p>
-      <h2>7. Cookies</h2>
-      <p>Kjo faqe nuk përdor cookies për gjurmim. Preferenca e gjuhës ruhet vetëm në shfletuesin tuaj (localStorage).</p>
+      <h3>7. Cookies</h3>
+      <p>Kjo faqe nuk përdor cookies për gjurmim. Preferenca e gjuhës dhe shfaqja e intro-s ruhen vetëm në shfletuesin tuaj.</p>
     </div>
   </main>
 </body>

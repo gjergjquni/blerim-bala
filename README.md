@@ -8,11 +8,10 @@ Faqe statike (HTML/CSS/JS, pa build), dygjuhëshe (SQ/EN), gati për Vercel ose 
 index.html              Faqja kryesore (hero, profili, fushat, bashkëpunimi, publikime, kontakti)
 privatesia.html         Politika e privatësisë (draft, për t'u miratuar nga avokati)
 assets/css/style.css    Gjithë dizajni (ngjyrat, tipografia, responsive)
-assets/css/amagro.css   @font-face për Amagro Bold (aktivizohet manualisht, shih më poshtë)
 assets/js/config.js     ← TË GJITHA të dhënat e klientit dhe përkthimet. Redakto vetëm këtë.
 assets/js/main.js       Slider-i, gjuha, menyja, accordion, formulari
 assets/img/             Portreti (PNG + WebP), favicon, imazhi për Open Graph
-assets/fonts/           Manrope (OFL), fonti rezervë
+assets/fonts/           Archivo + Instrument Serif (OFL)
 ```
 
 ## Nisja lokale
@@ -29,15 +28,28 @@ Hape http://localhost:8080
 2. Framework preset: **Other**. Build command: bosh. Output directory: `.`
 3. Deploy.
 
-## Fonti Amagro Bold
+## Tipografia
 
-Fonti nuk është i përfshirë (kërkon skedarin me licencë). Për ta aktivizuar:
+- **Archivo** (variable, boshtet `wght` 100–900 dhe `wdth` 62–125%): titujt e kondensuar dhe fjalët gjigante.
+  Gjerësia e shkronjave llogaritet me JS që çdo fjalë ta mbushë saktë ekranin.
+- **Instrument Serif Italic**: theksimet editoriale.
 
-1. Vendos `Amagro-Bold.woff2` (ose `.otf` / `.ttf`) në `assets/fonts/`.
-2. Hiq komentin nga rreshti `<link rel="stylesheet" href="assets/css/amagro.css">` në `index.html` dhe `privatesia.html`.
+Të dyja janë OFL (falas edhe për përdorim komercial) dhe të vendosura lokalisht në `assets/fonts/`.
 
-Amagro përdoret kudo në faqe. Deri atëherë shfaqet Manrope.
-Nëse Amagro është i instaluar në kompjuterin e vizitorit, ai përdoret automatikisht.
+## Logoja
+
+Vendos logon me sfond transparent në `assets/img/` dhe plotëso në `config.js`:
+
+```js
+brand: { logoDark: "assets/img/logo-dark.png", logoLight: "assets/img/logo-light.png" }
+```
+
+Shfaqet në header (ndërrohet automatikisht sipas sfondit), në intro dhe në footer.
+
+## Skenat e hero-s
+
+Portreti qëndron statik; pas tij ndërrohen 4 skena çdo 3.6 sekonda (`SITE_SCENES` në `config.js`:
+fjala, nënteksti dhe ngjyra). Vizitori mund t'i ndalë me butonin pauzë; me *reduced motion* nuk ndërrohen vetë.
 
 ## Portreti
 
@@ -60,7 +72,7 @@ Para publikimit vendose `false`: çdo gjë e pakonfirmuar fshihet.
 - Konfirmimi i fushave të praktikës (aktualisht demo) dhe i hapave të bashkëpunimit
 - Publikimet (nëse ka)
 - Fotografi me rezolucion të lartë
-- Skedari i fontit Amagro Bold me licencë
+- Logoja me sfond transparent
 - Miratimi i tekstit të politikës së privatësisë
 
 ## Kërkon integrim me backend
