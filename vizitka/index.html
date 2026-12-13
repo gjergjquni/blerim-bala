@@ -100,22 +100,14 @@
       font: 500 2.1cqw/1 var(--sans); letter-spacing: .3em; text-transform: uppercase;
       color: rgba(255,255,255,.72);
     }
-    .front .values {
-      position: absolute; right: 7.5cqw; bottom: 9.5cqh; list-style: none; text-align: right;
-      font: 500 2.1cqw/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; color: #fff;
-      display: grid; gap: 2.6cqh;
-    }
-    .front .values li { margin-right: -.3em; }
-    .front .values li::before { content: ""; display: inline-block; width: .45em; height: .45em; margin-right: 1.1em;
-      background: var(--accent); transform: rotate(45deg) translateY(-.2em); }
     .front .hook {
       position: absolute; right: 7.5cqw; top: 11cqh; text-align: right;
-      font: 700 4.6cqw/1.02 var(--display); letter-spacing: .01em; color: #fff;
+      font: 700 4.1cqw/1.12 var(--display); letter-spacing: .04em; color: #fff;
     }
     .front .hook span { display: block; }
-    .front .hook span + span { color: var(--accent); }
+    .front .hook span:last-child { color: var(--accent); }
     .front .hook::before {
-      content: ""; display: block; width: 7cqw; height: 1px; margin: 0 0 2.6cqh auto; background: var(--accent);
+      content: ""; display: block; width: 7cqw; height: 1px; margin: 0 0 4.2cqh auto; background: var(--accent);
     }
 
     /* ---------- BACK ---------- */
@@ -193,10 +185,9 @@
         <div class="ghost" aria-hidden="true">BALA</div>
         <div class="inner">
           <div class="logo" role="img" aria-label="Logoja BB"></div>
-          <p class="hook"><span>Në anën tuaj.</span><span>Deri në fund.</span></p>
+          <p class="hook"><span>Drejtësi</span><span>Integritet</span><span>Mbrojtje</span></p>
           <div class="rule"></div>
           <h1 class="name"><span>Blerim</span><span class="last">Bala</span></h1>
-          <ul class="values"><li>Drejtësi</li><li>Integritet</li><li>Mbrojtje</li></ul>
           <p class="role">Avokat &nbsp;·&nbsp; Prishtinë</p>
         </div>
       </section>
