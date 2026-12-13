@@ -400,7 +400,7 @@ html.is-ready .hero-actions { animation: rise .9s var(--ease-out) .72s forwards;
 .contact-intro { font-size: clamp(17px, 1.3vw, 22px); line-height: 1.5; color: var(--ivory); margin-bottom: 40px; max-width: 36ch; }
 .panel-charcoal .facts { color: rgba(var(--fg-rgb), .76); }
 .map { margin-top: 32px; }
-.map iframe { width: 100%; aspect-ratio: 16 / 10; border: 0; filter: grayscale(1) invert(.9) contrast(.9); }
+.map iframe { width: 100%; aspect-ratio: 16 / 10; border: 0; }
 .map-pending { aspect-ratio: 16 / 9; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 22px; border: 1px solid rgba(var(--fg-rgb), .2); background-image: linear-gradient(rgba(var(--fg-rgb), .07) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--fg-rgb), .07) 1px, transparent 1px); background-size: 40px 40px; font-size: 14px; }
 .map-pending strong { color: var(--ivory); font-weight: 750; text-transform: uppercase; letter-spacing: .1em; font-size: 13px; }
 
@@ -743,7 +743,6 @@ html.light.theme-charcoal { --s-bg: #E5DFD5; }
 html.light .hdr.is-solid { background: rgba(244, 241, 236, .94); }
 html.light .stage-photo { filter: drop-shadow(0 26px 50px rgba(20, 37, 54, .22)); }
 html.light .btn-solid .btn-arrow, html.light .hero .btn-solid .btn-arrow, html.light .btn-invert .btn-arrow { border-left-color: rgba(244, 241, 236, .25); }
-html.light .map iframe { filter: grayscale(1) contrast(.95); }
 html.light .m-cta { box-shadow: 0 14px 40px rgba(20, 37, 54, .25); }
 html.light .step-num { -webkit-text-stroke-color: rgba(20, 37, 54, .7); }
 html, body, .panel, .hdr, .foot, .stage { transition: background-color .6s var(--ease), color .6s var(--ease); }
@@ -814,3 +813,5 @@ html.light .map-card { box-shadow: 0 24px 60px rgba(20, 37, 54, .16); }
   .profile-grid:has(> .profile-facts[hidden]) .tag-sm { grid-column: 2; grid-row: 1; align-self: end; margin-bottom: 14px; }
   .profile-grid:has(> .profile-facts[hidden]) .principles { grid-column: 2; grid-row: 2; align-self: start; }
 }
+/* colour terrain map: only a thin edge, no tint */
+.map-frame::after { box-shadow: inset 0 0 0 1px var(--line), inset 0 0 28px 4px var(--navy); }

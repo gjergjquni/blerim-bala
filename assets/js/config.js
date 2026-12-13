@@ -60,7 +60,7 @@ window.SITE_CONFIG = {
     mapLat: "42.661597",
     mapLng: "21.162911",
     // Fallback while the coordinates are missing: street search.
-    mapEmbedUrl: "https://www.google.com/maps?q=Rruga+Qamil+Hoxha+5,+Prishtin%C3%AB,+Kosovo&z=17&output=embed",
+    mapEmbedUrl: "https://www.google.com/maps?q=Rruga+Qamil+Hoxha+5,+Prishtin%C3%AB,+Kosovo&t=p&z=17&output=embed",
     // The client's own Google Maps link (exact location of the office).
     mapLinkUrl: "https://maps.app.goo.gl/SVSrJnusdA424hBd6"
   },

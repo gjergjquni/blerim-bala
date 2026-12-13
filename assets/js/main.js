@@ -352,7 +352,7 @@
     var map = $("#map");
     var card = L(C.person.addressCard) || {};
     var embed = (c.mapLat && c.mapLng)
-      ? "https://maps.google.com/maps?q=" + encodeURIComponent(c.mapLat + "," + c.mapLng) + "&z=18&output=embed"
+      ? "https://maps.google.com/maps?q=" + encodeURIComponent(c.mapLat + "," + c.mapLng) + "&t=p&z=17&output=embed"
       : c.mapEmbedUrl;
     if (embed) {
       map.innerHTML =
