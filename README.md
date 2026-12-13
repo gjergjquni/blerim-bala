@@ -91,6 +91,9 @@ Para publikimit vendose `false`: çdo gjë e pakonfirmuar fshihet.
 
 ## Vizitka
 
-`vizitka/index.html`: vizitka interaktive (kthehet me klik, anon sipas miut), me kod QR për https://www.blerimbala.org/ lart djathtas në anën e përparme. Butoni *Shtyp / PDF* jep dy faqe
-85×55 mm me 3 mm bleed (91×61 mm), gati për shtypshkronjë. `vizitka/blerim-bala-vizitka.pdf` është i gjeneruar nga e njëjta faqe.
+`vizitka/index.html`: vizitka interaktive (kthehet me klik, anon sipas miut), me kod QR për https://www.blerimbala.org/ lart djathtas në anën e përparme.
+
+- `vizitka/blerim-bala-vizitka.pdf`: madhësia standarde EU/UK **85 × 55 mm**, dy faqe (para, mbrapa). Butoni *Shtyp / PDF* jep të njëjtën madhësi.
+- `vizitka/blerim-bala-vizitka-bleed-3mm.pdf`: e njëjta kartë 91 × 61 mm, me 3 mm bleed në çdo skaj, për shtypshkronjat që e kërkojnë. Pas prerjes del 85 × 55 mm.
+
 Kodet QR veç e veç: `vizitka/qr-blerimbala.svg` (vektor, për shtyp), `qr-blerimbala.png` (navy) dhe `qr-blerimbala-bardhezi.png` (bardh e zi).

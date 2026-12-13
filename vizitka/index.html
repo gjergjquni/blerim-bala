@@ -161,14 +161,14 @@
 
     @media (prefers-reduced-motion: reduce) { .card, .card.tracking { transition: none; } }
 
-    /* ---------- PRINT: 85×55 mm + 3 mm bleed, one face per page ---------- */
-    @page { size: 91mm 61mm; margin: 0; }
+    /* ---------- PRINT: 85×55 mm (EU/UK), one face per page. The PDF with 3 mm bleed is built from this by overriding the sizes ---------- */
+    @page { size: 85mm 55mm; margin: 0; }
     @media print {
       html, body { background: none; height: auto; overflow: visible; display: block; }
       .controls, .hint { display: none; }
       .stage { display: block; perspective: none; }
-      .card { width: 91mm; aspect-ratio: auto; transform: none !important; }
-      .face { position: relative; width: 91mm; height: 61mm; border-radius: 0; box-shadow: none;
+      .card { width: 85mm; aspect-ratio: auto; transform: none !important; }
+      .face { position: relative; width: 85mm; height: 55mm; border-radius: 0; box-shadow: none;
               transform: none; backface-visibility: visible; break-after: page;
               -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .face::after { display: none; }
@@ -176,7 +176,7 @@
       .front::before, .back::before, .front .logo::after { display: none; }
       .front { background: radial-gradient(90% 120% at 100% 100%, #1B3046 0%, #17293C 30%, #142536 55%, #0F1D2B 100%); }
       .front .rule { background: #A9C1D6; opacity: .5; }
-      .inner { inset: 3mm; }
+      .inner { inset: 0; }
     }
   </style>
 </head>
