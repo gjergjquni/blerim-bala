@@ -707,3 +707,7 @@ html.is-ready .hero-actions { animation: rise .9s var(--ease-out) .72s forwards;
 @media (max-width: 1180px) { .location-grid { grid-template-columns: 1fr; } }
 @media (max-width: 760px) { .location-grid { margin-top: 40px; gap: 32px; } .location-grid .map-pending { aspect-ratio: auto; min-height: 170px; } }
 #contact-form { scroll-margin-top: 60px; } /* includes the 30px reveal offset */
+
+/* no decorative line patterns anywhere */
+.stage-grid { display: none; }
+.map-pending { background-image: none; }
