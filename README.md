@@ -61,7 +61,7 @@ dhe rigjenero WebP-të.
 
 ## Formulari → WhatsApp
 
-Te `config.js` → `form.whatsapp: "38344697233"`. Pas kontrollit të fushave, formulari hap WhatsApp
+Te `config.js` → `form.whatsapp: "38346100500"`. Pas kontrollit të fushave, formulari hap WhatsApp
 (`wa.me`) me kërkesën e shkruar (emri, email, telefoni, fusha, mesazhi); vizitori shtyp *Dërgo* në WhatsApp.
 Për ta çaktivizuar, lëre `""` — atëherë përdoret `form.endpoint` (p.sh. Formspree) nëse është vendosur.
 
@@ -88,3 +88,10 @@ Para publikimit vendose `false`: çdo gjë e pakonfirmuar fshihet.
 - **Formulari i kontaktit**: vendos `form.endpoint` (p.sh. Formspree ose një funksion serverless në Vercel).
   Pa endpoint, formulari e validon kërkesën dhe i thotë vizitorit qartë se ajo **nuk** është dërguar.
 - **Harta**: iframe i Google Maps, sapo të konfirmohet adresa.
+
+## Faqja "Së shpejti" (deri më 19 dhjetor 2026)
+
+- `index.html` tani është faqja "Së shpejti" me numërim mbrapsht (stili: `assets/css/soon.css`).
+- Faqja e plotë është përkohësisht te `faqja.html`.
+- Kur numërimi arrin në zero, vizitori dërgohet vetë te `faqja.html`.
+- Për lansim: `git mv -f faqja.html index.html`, fshi `assets/css/soon.css`, commit dhe push në `main`.
