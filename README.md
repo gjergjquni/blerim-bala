@@ -96,4 +96,6 @@ Para publikimit vendose `false`: çdo gjë e pakonfirmuar fshihet.
 - `vizitka/blerim-bala-vizitka.pdf`: madhësia standarde EU/UK **85 × 55 mm**, dy faqe (para, mbrapa). Butoni *Shtyp / PDF* jep të njëjtën madhësi.
 - `vizitka/blerim-bala-vizitka-bleed-3mm.pdf`: e njëjta kartë 91 × 61 mm, me 3 mm bleed në çdo skaj, për shtypshkronjat që e kërkojnë. Pas prerjes del 85 × 55 mm.
 
+- `vizitka/pamja-para.png`, `vizitka/pamja-mbrapa.png`: pamje 300 dpi e të dy anëve, për ta dërguar me WhatsApp ose email.
+
 Kodet QR veç e veç: `vizitka/qr-blerimbala.svg` (vektor, për shtyp), `qr-blerimbala.png` (navy) dhe `qr-blerimbala-bardhezi.png` (bardh e zi).

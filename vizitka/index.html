@@ -120,7 +120,8 @@
       position: absolute; right: -4cqw; top: -18cqh;
       font: 400 130cqh/1 Georgia, "Times New Roman", serif; color: rgba(20,37,54,.045); user-select: none;
     }
-    .back .edge { position: absolute; left: 0; top: 0; bottom: 0; width: 2.2cqw; background: var(--navy); }
+    /* the stripe reaches into the bleed (if any) so it keeps its width after trimming */
+    .back .edge { position: absolute; left: calc(-1 * var(--bleed, 0mm)); top: calc(-1 * var(--bleed, 0mm)); bottom: calc(-1 * var(--bleed, 0mm)); width: calc(var(--bleed, 0mm) + 2.2cqw); background: var(--navy); }
     .back .head {
       position: absolute; left: 9cqw; right: 7cqw; top: 9.5cqh;
       display: flex; align-items: center; justify-content: space-between;
@@ -185,8 +186,8 @@
     <div class="card" id="card" tabindex="0" role="button" aria-label="Vizitka e Blerim Balës. Shtyp për ta kthyer.">
       <!-- FRONT -->
       <section class="face front" aria-label="Ana e përparme">
-        <div class="ghost" aria-hidden="true">BALA</div>
         <div class="inner">
+          <div class="ghost" aria-hidden="true">BALA</div>
           <div class="logo" role="img" aria-label="Logoja BB"></div>
           <a class="qr" href="https://www.blerimbala.org/" aria-label="Faqja e internetit: blerimbala.org">
             <img src="qr-blerimbala.svg" alt="Kod QR për blerimbala.org">
@@ -201,9 +202,9 @@
 
       <!-- BACK -->
       <section class="face back" aria-label="Ana e pasme">
-        <div class="wm" aria-hidden="true">§</div>
-        <div class="edge"></div>
         <div class="inner">
+          <div class="wm" aria-hidden="true">§</div>
+          <div class="edge"></div>
           <header class="head">
             <div class="logo" aria-hidden="true"></div>
             <h2>Blerim Bala</h2>
