@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SITE CONFIGURATION — Blerim Bala, Avokat
+   SITE CONFIGURATION: Blerim Bala, Avokat
    --------------------------------------------------------------------------
    Every piece of client information lives here. Edit this file only.
 
@@ -39,7 +39,7 @@ window.SITE_CONFIG = {
     phoneHref: "",      // dial format, e.g. "+38344000000"
     email: "",          // professional e-mail
     hours: { sq: "", en: "" }, // e.g. "E hënë – e premte, 09:00 – 17:00"
-    // Google Maps "Embed a map" iframe src — add once the address is verified
+    // Google Maps "Embed a map" iframe src: add once the address is verified
     mapEmbedUrl: "",
     mapLinkUrl: ""
   },
@@ -65,7 +65,7 @@ window.SITE_CONFIG = {
     memberships:    { sq: "", en: "" }
   },
 
-  /* DEMO practice areas — NOT verified. Replace before publication.
+  /* DEMO practice areas: NOT verified. Replace before publication.
      Set `verified: true` once the attorney has confirmed the list. */
   practiceAreasVerified: false,
   practiceAreas: [
@@ -87,7 +87,7 @@ window.SITE_CONFIG = {
       en: { t: "Contract drafting", d: "Drafting and reviewing contracts in precise language that clearly protects your interests." } }
   ],
 
-  /* DEMO process steps — pending confirmation by the attorney. */
+  /* DEMO process steps: pending confirmation by the attorney. */
   processVerified: false,
   process: [
     { sq: { t: "Konsulta fillestare", d: "Takim i parë për të dëgjuar çështjen tuaj dhe për të sqaruar mundësitë." },
@@ -100,7 +100,7 @@ window.SITE_CONFIG = {
       en: { t: "Legal representation", d: "Committed representation before courts and institutions." } }
   ],
 
-  /* Publications — add ONLY real articles. Empty list = section hidden on
+  /* Publications: add ONLY real articles. Empty list = section hidden on
      the public build. Example:
      { date: "2027-02-01", url: "...", sq: { t: "...", d: "..." }, en: { t: "...", d: "..." } } */
   publications: [],
@@ -111,7 +111,7 @@ window.SITE_CONFIG = {
 };
 
 /* ==========================================================================
-   HERO SCENES — change every few seconds behind the static portrait.
+   HERO SCENES: change every few seconds behind the static portrait.
    `theme` picks the colour scene (see style.css: .theme-*)
    ========================================================================== */
 window.SITE_SCENES = [
@@ -131,7 +131,7 @@ window.SITE_SCENES = [
 window.SITE_I18N = {
   sq: {
     "credit.font": "Tipografia: Amagro nga Fabio Servolo",
-    "meta.title": "Blerim Bala — Avokat në Prishtinë",
+    "meta.title": "Blerim Bala | Avokat në Prishtinë",
     "meta.description": "Blerim Bala, avokat në Prishtinë. Këshillim dhe përfaqësim ligjor me përkushtim, profesionalizëm dhe konfidencialitet.",
     "skip": "Kalo te përmbajtja",
     "brand.role": "Avokat",
@@ -161,9 +161,9 @@ window.SITE_I18N = {
     "ticker": "Konsultë fillestare|Prishtinë, Kosovë|Konfidencialitet|Shqip / English|Pranë sheshit qendror|Individë, familje, biznese",
     "profile.kicker": "Profili",
     "profile.side": "Blerim Bala, Avokat",
-    "profile.manifesto": "Çdo çështje fillon me *dëgjim.* Vazhdon me strategji të qartë. Përfundon me *përfaqësim* të përkushtuar — në konfidencialitet të plotë.",
+    "profile.manifesto": "Çdo çështje fillon me *dëgjim.* Vazhdon me strategji të qartë. Përfundon me *përfaqësim* të përkushtuar, në konfidencialitet të plotë.",
     "profile.lead": "Blerim Bala është avokat me zyrë në Prishtinë, pranë sheshit qendror të qytetit.",
-    "profile.body": "Qëllimi është që klienti ta kuptojë qartë situatën e vet, mundësitë që ka dhe hapat që ndiqen — me komunikim të drejtpërdrejtë dhe të sinqertë.",
+    "profile.body": "Qëllimi është që klienti ta kuptojë qartë situatën e vet, mundësitë që ka dhe hapat që ndiqen, me komunikim të drejtpërdrejtë dhe të sinqertë.",
     "profile.values": "Parimet",
     "profile.v1": "Konfidencialitet",
     "profile.v2": "Qartësi",
@@ -175,10 +175,10 @@ window.SITE_I18N = {
     "profile.languages": "Gjuhët",
     "profile.memberships": "Anëtarësimet",
     "profile.license": "Licenca",
-    "band": "Blerim Bala — Avokat — Prishtinë —",
+    "band": "Blerim Bala · Avokat · Prishtinë ·",
     "practice.kicker": "Fushat e praktikës",
     "practice.title": "Ku mund t'ju<br><em>ndihmoj</em>",
-    "practice.intro": "Përfaqësim i kujdesshëm për individë, familje dhe biznese — në gjuhën shqipe dhe angleze.",
+    "practice.intro": "Përfaqësim i kujdesshëm për individë, familje dhe biznese, në gjuhën shqipe dhe angleze.",
     "practice.demo": "Fushat e praktikës janë paraprake dhe do të konfirmohen nga avokati.",
     "process.kicker": "Bashkëpunimi",
     "process.title": "Nga takimi i parë<br><em>deri te zgjidhja</em>",
@@ -221,7 +221,7 @@ window.SITE_I18N = {
     "form.waArea": "Fusha",
     "form.waMessage": "Mesazhi",
     "form.sending": "Duke dërguar…",
-    "form.ok": "Faleminderit. Kërkesa juaj u dërgua — do t'ju kontaktojmë së shpejti.",
+    "form.ok": "Faleminderit. Kërkesa juaj u dërgua. Do t'ju kontaktojmë së shpejti.",
     "form.fail": "Kërkesa nuk u dërgua. Ju lutemi provoni përsëri ose na telefononi.",
     "form.notConnected": "Formulari ende nuk është lidhur me sistemin e pranimit të mesazheve, prandaj kërkesa juaj NUK është dërguar. Ju lutemi kontaktoni zyrën drejtpërdrejt.",
     "form.required": "Kjo fushë është e detyrueshme.",
@@ -239,7 +239,7 @@ window.SITE_I18N = {
   },
   en: {
     "credit.font": "Typeface: Amagro by Fabio Servolo",
-    "meta.title": "Blerim Bala — Attorney at Law in Prishtina",
+    "meta.title": "Blerim Bala | Attorney at Law in Prishtina",
     "meta.description": "Blerim Bala, attorney at law in Prishtina, Kosovo. Legal advice and representation with commitment, professionalism and confidentiality.",
     "skip": "Skip to content",
     "brand.role": "Attorney at Law",
@@ -269,9 +269,9 @@ window.SITE_I18N = {
     "ticker": "Initial consultation|Prishtina, Kosovo|Confidentiality|Albanian / English|Near the main square|Individuals, families, businesses",
     "profile.kicker": "Profile",
     "profile.side": "Blerim Bala, Attorney at Law",
-    "profile.manifesto": "Every matter begins with *listening.* It continues with a clear strategy. It ends with committed *representation* — in full confidentiality.",
+    "profile.manifesto": "Every matter begins with *listening.* It continues with a clear strategy. It ends with committed *representation*, in full confidentiality.",
     "profile.lead": "Blerim Bala is an attorney at law with an office in Prishtina, near the city's main square.",
-    "profile.body": "The aim is for each client to clearly understand their situation, their options and the steps ahead — through direct, honest communication.",
+    "profile.body": "The aim is for each client to clearly understand their situation, their options and the steps ahead, through direct, honest communication.",
     "profile.values": "Principles",
     "profile.v1": "Confidentiality",
     "profile.v2": "Clarity",
@@ -283,10 +283,10 @@ window.SITE_I18N = {
     "profile.languages": "Languages",
     "profile.memberships": "Memberships",
     "profile.license": "Licence",
-    "band": "Blerim Bala — Attorney at Law — Prishtina —",
+    "band": "Blerim Bala · Attorney at Law · Prishtina ·",
     "practice.kicker": "Practice areas",
     "practice.title": "How I can<br><em>help you</em>",
-    "practice.intro": "Careful representation for individuals, families and businesses — in Albanian and English.",
+    "practice.intro": "Careful representation for individuals, families and businesses, in Albanian and English.",
     "practice.demo": "Practice areas are provisional and will be confirmed by the attorney.",
     "process.kicker": "How we work",
     "process.title": "From the first meeting<br><em>to a resolution</em>",
@@ -329,7 +329,7 @@ window.SITE_I18N = {
     "form.waArea": "Area",
     "form.waMessage": "Message",
     "form.sending": "Sending…",
-    "form.ok": "Thank you. Your request has been sent — we will contact you shortly.",
+    "form.ok": "Thank you. Your request has been sent. We will contact you shortly.",
     "form.fail": "Your request could not be sent. Please try again or call us.",
     "form.notConnected": "This form is not yet connected to a message system, so your request has NOT been sent. Please contact the office directly.",
     "form.required": "This field is required.",

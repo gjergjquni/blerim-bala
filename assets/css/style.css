@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Blerim Bala — Avokat
+   Blerim Bala: Avokat
    Brutal editorial · static portrait stage · shifting scenes
    ========================================================================== */
 
@@ -540,7 +540,7 @@ html.is-ready .hero-actions { animation: rise .9s var(--ease-out) .72s forwards;
 }
 
 /* ==========================================================================
-   Navy edition — every surface navy, text white, accent mist blue
+   Navy edition: every surface navy, text white, accent mist blue
    ========================================================================== */
 .stage { background: var(--navy); }
 .hdr.is-solid { background: rgba(15, 29, 43, .94); color: var(--ivory); border-bottom-color: var(--line); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
@@ -594,7 +594,7 @@ html.is-ready .hero-actions { animation: rise .9s var(--ease-out) .72s forwards;
 }
 
 /* ==========================================================================
-   Form — boxed fields with white frames, so it is obvious where to type
+   Form: boxed fields with white frames, so it is obvious where to type
    ========================================================================== */
 .field { margin-bottom: 16px; }
 .field-row { gap: 16px; }
@@ -621,7 +621,7 @@ html.is-ready .hero-actions { animation: rise .9s var(--ease-out) .72s forwards;
 }
 .form-warning { margin: 8px 0 22px; }
 
-/* sticky consultation button — phones only */
+/* sticky consultation button: phones only */
 .m-cta { display: none; }
 
 /* ==========================================================================

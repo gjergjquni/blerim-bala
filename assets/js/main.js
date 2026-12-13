@@ -1,4 +1,4 @@
-/* Blerim Bala — site behaviour (vanilla JS, no dependencies) */
+/* Blerim Bala: site behaviour (vanilla JS, no dependencies) */
 (function () {
   "use strict";
 
@@ -64,7 +64,7 @@
       el.style.setProperty("--bg", th.bg);
       el.style.setProperty("--word", th.word);
       el.innerHTML = '<div class="scene-word"><span class="scene-word-in">' + chars(L(s).w) + "</span></div>" +
-        '<span class="scene-meta">N° ' + pad(i + 1) + " — Blerim Bala</span>";
+        '<span class="scene-meta">N° ' + pad(i + 1) + " · Blerim Bala</span>";
       sceneWrap.appendChild(el);
       return el;
     });
@@ -293,7 +293,7 @@
     $("#publikime").hidden = !show;
     $$("[data-pub-link]").forEach(function (li) { li.hidden = !show; });
     var el = $("#pub-list");
-    if (!has) { el.innerHTML = '<p class="pub-empty"><span>—</span><span>' + esc(t("pub.empty")) + "</span></p>"; return; }
+    if (!has) { el.innerHTML = '<p class="pub-empty"><span>·</span><span>' + esc(t("pub.empty")) + "</span></p>"; return; }
     var fmt = new Intl.DateTimeFormat(lang === "sq" ? "sq-AL" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
     el.innerHTML = '<ul class="pub-list">' + C.publications.map(function (p) {
       var it = L(p);
@@ -329,7 +329,7 @@
 
   function renderAreas() {
     var sel = $("#f-area"), v = sel.value;
-    sel.innerHTML = '<option value="">' + esc(t("form.area")) + " — " + esc(t("form.areaPick")) + "</option>" +
+    sel.innerHTML = '<option value="">' + esc(t("form.area")) + ": " + esc(t("form.areaPick")) + "</option>" +
       C.practiceAreas.map(function (p) { var n = L(p).t; return '<option value="' + esc(n) + '">' + esc(n) + "</option>"; }).join("") +
       '<option value="other">' + esc(t("form.areaOther")) + "</option>";
     sel.value = v;
