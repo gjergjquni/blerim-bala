@@ -9,7 +9,17 @@ f=TTFont(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'a
 cmap=f.getBestCmap(); hm=f['hmtx']; upm=f['head'].unitsPerEm
 def tw(s,size,ls=0): return sum(hm[cmap[ord(c)]][0] for c in s)/upm*size + ls*(len(s))
 
-NAVY='#1F3F66'; DEEP='#18324F'; LIFT='#2D5585'; ACC='#B9D3EB'; PAPER='#F2EFE8'
+THEMES = {
+    # gold on black, like the client's original badge (default)
+    'ari':  dict(NAVY='#141210', DEEP='#050505', LIFT='#2B2418', ACC='url(#gold)', PAPER='url(#gold)', WHITE='url(#goldHi)', INK='#1C1812', BB='bb-ari.png', SUFFIX=''),
+    # navy, matching the business card
+    'navy': dict(NAVY='#1F3F66', DEEP='#18324F', LIFT='#2D5585', ACC='#B9D3EB', PAPER='#F2EFE8', WHITE='#FFFFFF', INK='#24497A', BB='bb-krem.png', SUFFIX='-navy'),
+}
+GOLD_DEFS = '''<linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="150" y1="0" x2="850" y2="1000">
+    <stop offset="0" stop-color="#9A7426"/><stop offset=".22" stop-color="#E7C567"/><stop offset=".42" stop-color="#F7E6A4"/>
+    <stop offset=".6" stop-color="#D4AF37"/><stop offset=".8" stop-color="#A8802A"/><stop offset="1" stop-color="#E0BC5A"/></linearGradient>
+  <linearGradient id="goldHi" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="1000">
+    <stop offset="0" stop-color="#C9A23F"/><stop offset=".35" stop-color="#FAEBB0"/><stop offset=".55" stop-color="#E4C163"/><stop offset="1" stop-color="#B8902E"/></linearGradient>'''
 C=500
 def pol(r,deg): a=math.radians(deg); return C+r*math.cos(a), C+r*math.sin(a)
 
@@ -71,13 +81,15 @@ def scales(cx,cy,w):
             f'<path d="M4 112 H52 Q48 134 28 134 Q8 134 4 112 Z" fill="{ACC}"/><path d="M148 112 H196 Q192 134 172 134 Q152 134 148 112 Z" fill="{ACC}"/>'
             f'<path d="M82 166 H118 L128 182 H72 Z" fill="{ACC}"/><path d="M60 188 H140" stroke-width="6"/></g>')
 
-def build(variant):
+def build(variant, theme='ari'):
+    globals().update(THEMES[theme])
     bottxt = "AVOKAT  ·  ATTORNEY AT LAW" if variant=="kontakt" else "ATTORNEY AT LAW"
     rt=413; rb=449
     top=f'M{C-rt} {C} A{rt} {rt} 0 0 1 {C+rt} {C}'
     bot=f'M{C-rb} {C} A{rb} {rb} 0 0 0 {C+rb} {C}'
     g=[]
     g.append(f'''<defs>
+  {GOLD_DEFS}
   <radialGradient id="bg" cx="50%" cy="30%" r="75%"><stop offset="0" stop-color="{LIFT}"/><stop offset=".55" stop-color="{NAVY}"/><stop offset="1" stop-color="{DEEP}"/></radialGradient>
   <path id="arcTop" d="{top}"/><path id="arcBot" d="{bot}"/>
   <style>
@@ -95,28 +107,30 @@ def build(variant):
         g.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{ACC}" stroke-width="1.2" opacity=".5"/>')
     g.append(f'<circle cx="{C}" cy="{C}" r="392" fill="url(#bg)" stroke="{ACC}" stroke-width="2.5"/>')
     g.append(f'<circle cx="{C}" cy="{C}" r="382" fill="none" stroke="{ACC}" stroke-width="1" opacity=".45"/>')
-    g.append(f'<text font-family="Amagro" font-size="58" letter-spacing="5" fill="#FFFFFF" text-anchor="middle"><textPath href="#arcTop" startOffset="50%">LL.M. BLERIM BALA</textPath></text>')
+    g.append(f'<text font-family="Amagro" font-size="58" letter-spacing="5" fill="{WHITE}" text-anchor="middle"><textPath href="#arcTop" startOffset="50%">LL.M. BLERIM BALA</textPath></text>')
     g.append(f'<text font-family="Archivo" font-weight="600" font-size="29" letter-spacing="9" fill="{ACC}" text-anchor="middle"><textPath href="#arcBot" startOffset="50%">{bottxt}</textPath></text>')
     for a in (180,0):
         x,y=pol(434,a)
         g.append(f'<rect x="{x-7:.1f}" y="{y-7:.1f}" width="14" height="14" transform="rotate(45 {x:.1f} {y:.1f})" fill="{ACC}"/>')
     g.append(temple())
-    g.append(f'<g transform="translate(384.4 256) scale(.8)">'+justitia(PAPER,'#24497A')+'</g>')
+    g.append(f'<g transform="translate(384.4 256) scale(.8)">'+justitia(PAPER,INK)+'</g>')
     g.append(laurel(-1)); g.append(laurel(1))
     if variant=='kontakt':
         g.append(f'<line x1="330" y1="568" x2="470" y2="568" stroke="{ACC}" stroke-width="1.5"/><line x1="530" y1="568" x2="670" y2="568" stroke="{ACC}" stroke-width="1.5"/>')
         g.append(f'<rect x="494" y="562" width="12" height="12" transform="rotate(45 500 568)" fill="{ACC}"/>')
-        g.append(iconline(PHONE,'+383 45 743 743',628,40,'#FFFFFF',600,1,30))
-        g.append(iconline(PHONE,'+383 46 100 500',682,40,'#FFFFFF',600,1,30))
+        g.append(iconline(PHONE,'+383 45 743 743',628,40,WHITE,600,1,30))
+        g.append(iconline(PHONE,'+383 46 100 500',682,40,WHITE,600,1,30))
         g.append(iconline(MAIL,'avokatblerimbala@gmail.com',738,27,ACC,500,.5,26))
-        Y=780; g.append(f'<image href="bb-krem.png" x="{C-37}" y="{Y}" width="74" height="{74*1209/1226:.1f}"/>')
+        Y=780; g.append(f'<image href="{BB}" x="{C-37}" y="{Y}" width="74" height="{74*1209/1226:.1f}"/>')
     else:
-        g.append(f'<text x="{C}" y="640" font-family="Amagro" font-size="92" letter-spacing="6" fill="#FFFFFF" text-anchor="middle">AVOKAT</text>')
+        g.append(f'<text x="{C}" y="640" font-family="Amagro" font-size="92" letter-spacing="6" fill="{WHITE}" text-anchor="middle">AVOKAT</text>')
         g.append(f'<line x1="350" y1="676" x2="470" y2="676" stroke="{ACC}" stroke-width="1.5"/><line x1="530" y1="676" x2="650" y2="676" stroke="{ACC}" stroke-width="1.5"/>')
         g.append(f'<rect x="494" y="670" width="12" height="12" transform="rotate(45 500 676)" fill="{ACC}"/>')
         g.append(f'<text x="{C}" y="728" font-family="Archivo" font-weight="600" font-size="26" letter-spacing="9" fill="{ACC}" text-anchor="middle">PRISHTINË · KOSOVË</text>')
-        Y=774; g.append(f'<image href="bb-krem.png" x="{C-37}" y="{Y}" width="74" height="{74*1209/1226:.1f}"/>')
+        Y=774; g.append(f'<image href="{BB}" x="{C-37}" y="{Y}" width="74" height="{74*1209/1226:.1f}"/>')
     return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1000" width="1000" height="1000">\n'+"\n".join(g)+'\n</svg>\n'
 
-open(os.path.join(HERE, '..', 'emblema-me-kontakte.svg'),'w').write(build('kontakt'))
-open(os.path.join(HERE, '..', 'emblema.svg'),'w').write(build('logo'))
+for theme in THEMES:
+    sfx = THEMES[theme]['SUFFIX']
+    open(os.path.join(HERE, '..', f'emblema-me-kontakte{sfx}.svg'), 'w').write(build('kontakt', theme))
+    open(os.path.join(HERE, '..', f'emblema{sfx}.svg'), 'w').write(build('logo', theme))
