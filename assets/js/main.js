@@ -90,7 +90,7 @@
     var px = parseFloat(getComputedStyle($(".hero-top")).paddingLeft) || 24;
     var vw = window.innerWidth, vh = window.innerHeight, mobile = vw <= 760;
     var target = vw - px * 2;
-    var maxFs = mobile ? vw * 0.2 : Math.min(vh * 0.2, vw * 0.15);
+    var maxFs = mobile ? vw * 0.17 : Math.min(vh * 0.2, vw * 0.15);
     var minFs = maxFs * 0.62;
     var bottom = 0;
     sceneEls.forEach(function (el, i) {
@@ -102,10 +102,20 @@
       bottom = Math.max(bottom, w.getBoundingClientRect().bottom);
     });
     /* the portrait always starts below the big word: the two never touch */
-    var gap = mobile ? 14 : 28;
-    var room = vh - bottom - gap;
+    var gap = mobile ? 10 : 28, floor = vh;
+    if (mobile) { /* phones: the portrait ends where the headline block begins */
+      var blk = $(".hero-block").getBoundingClientRect();
+      floor = Math.min(vh, blk.top + window.scrollY);
+    }
+    root.style.setProperty("--photo-b", Math.round(vh - floor) + "px");
+    var room = floor - bottom - gap;
     var cap = mobile ? vh * 0.8 : Math.min(vh * 0.9, vw * 0.56);
-    root.style.setProperty("--photo-h", Math.round(Math.max(mobile ? 260 : 320, Math.min(cap, room))) + "px");
+    if (!mobile) { /* never let the portrait reach the headline block */
+      var right = 0;
+      $$(".hero-block > *").forEach(function (c) { right = Math.max(right, c.getBoundingClientRect().right); });
+      cap = Math.min(cap, (vw * 0.96 - right - 32) / (1254 / 1207));
+    }
+    root.style.setProperty("--photo-h", Math.round(Math.max(mobile ? 160 : 320, Math.min(cap, room))) + "px");
   }
 
   function setTheme(i) {
@@ -205,7 +215,8 @@
   /* ------------------------------------------------------------ ticker */
   function buildTicker() {
     var items = t("ticker").split("|").map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("");
-    $("#ticker-track").innerHTML = items + items + items + items;
+    var track = $("#ticker-track");
+    if (track) track.innerHTML = items + items + items + items;
   }
 
   /* --------------------------------------------------------- manifesto */
@@ -390,6 +401,7 @@
 
   /* ------------------------------------------------- scroll-linked FX */
   var ticking = false;
+  var mCta = $(".m-cta"), contactSec = $("#kontakti");
   function onScroll() {
     ticking = false;
     var y = window.scrollY, vh = window.innerHeight;
@@ -401,6 +413,7 @@
       var n = reduceMotion ? mWords.length : Math.round(Math.max(0, Math.min(1, p)) * mWords.length);
       mWords.forEach(function (w, i) { w.classList.toggle("on", i < n); });
     }
+    if (mCta) mCta.classList.toggle("is-on", y > vh * 0.85 && contactSec.getBoundingClientRect().top > vh * 0.5);
     var win = bandTrack.parentNode.parentNode.getBoundingClientRect();
     if (win.bottom > 0 && win.top < vh) {
       var q = (vh - win.top) / (vh + win.height);

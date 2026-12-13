@@ -227,8 +227,8 @@ html.menu-open .hdr .logo-dark { display: none; } html.menu-open .hdr .logo-ligh
 .btn-solid { background: var(--navy); color: var(--ivory); }
 .btn-solid::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--bronze); transform: scaleY(0); transform-origin: bottom; transition: transform .55s var(--ease-io); }
 .btn-solid:hover::before, .btn-solid:focus-visible::before { transform: scaleY(1); }
-.btn-label { display: flex; align-items: center; padding: 0 28px; }
-.btn-arrow { display: grid; place-items: center; width: 62px; border-left: 1px solid rgba(250,249,246,.22); overflow: hidden; }
+.btn-label { display: flex; align-items: center; padding: 0 28px; white-space: nowrap; }
+.btn-arrow { display: grid; place-items: center; width: 62px; flex-shrink: 0; border-left: 1px solid rgba(250,249,246,.22); overflow: hidden; }
 .btn:hover .btn-arrow svg { animation: arrow-loop .6s var(--ease-io); }
 @keyframes arrow-loop { 0% { transform: none; } 49% { transform: translateX(150%); } 50% { transform: translateX(-150%); } 100% { transform: none; } }
 .btn-invert { background: var(--ivory); color: var(--navy); }
@@ -242,7 +242,7 @@ html.menu-open .hdr .logo-dark { display: none; } html.menu-open .hdr .logo-ligh
 /* ---------- Hero ---------------------------------------------------------- */
 .hero {
   position: relative; z-index: 1; height: 100vh; height: 100svh; min-height: 620px;
-  display: grid; grid-template-rows: auto 1fr auto; padding-top: var(--hdr);
+  display: grid; grid-template-rows: auto 1fr; padding-top: var(--hdr);
   color: var(--s-fg); transition: color .9s var(--ease);
 }
 .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 18px var(--px) 0; }
@@ -592,3 +592,104 @@ html.is-ready .hero-actions { animation: rise .9s var(--ease-out) .72s forwards;
 @media (max-width: 760px) {
   .steps li + li { border-top-color: var(--line); }
 }
+
+/* ==========================================================================
+   Form — boxed fields with white frames, so it is obvious where to type
+   ========================================================================== */
+.field { margin-bottom: 16px; }
+.field-row { gap: 16px; }
+.field input:not([type="checkbox"]), .field textarea, .field select {
+  border: 1px solid rgba(255, 255, 255, .45); border-radius: 2px;
+  background: rgba(255, 255, 255, .04);
+  padding: 30px 18px 12px; font-size: clamp(17px, 1.2vw, 20px); font-weight: 500;
+  transition: border-color .3s, background-color .3s, box-shadow .3s;
+}
+.field input:not([type="checkbox"]):hover, .field textarea:hover, .field select:hover { border-color: rgba(255, 255, 255, .75); }
+.field input:focus, .field textarea:focus, .field select:focus { border-color: #FFFFFF; background: rgba(255, 255, 255, .08); box-shadow: 0 0 0 1px #FFFFFF; }
+.field textarea { min-height: 160px; }
+.field select { padding: 21px 52px 21px 18px; }
+.select-arrow { right: 22px; bottom: 28px; }
+.field label { left: 19px; top: 21px; font-size: clamp(17px, 1.2vw, 20px); color: rgba(255, 255, 255, .62); }
+.field input:focus + label, .field input:not(:placeholder-shown) + label,
+.field textarea:focus + label, .field textarea:not(:placeholder-shown) + label { transform: translateY(-12px) scale(.6); color: var(--accent); }
+.field.has-error input, .field.has-error textarea { border-color: #F0A397; box-shadow: 0 0 0 1px #F0A397; }
+/* consent: the floating-label rule must never move this label */
+.field-check { align-items: center; margin: 8px 0 28px; }
+.field-check input { width: 24px; height: 24px; margin: 0; }
+.field-check input + label, .field-check input:not(:placeholder-shown) + label, .field-check input:focus + label {
+  position: static; transform: none; font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; color: rgba(255, 255, 255, .85); cursor: pointer;
+}
+.form-warning { margin: 8px 0 22px; }
+
+/* sticky consultation button — phones only */
+.m-cta { display: none; }
+
+/* ==========================================================================
+   Phone layout
+   ========================================================================== */
+@media (max-width: 760px) {
+  body { -webkit-tap-highlight-color: transparent; }
+
+  /* hero: portrait dissolves into navy instead of being cut by a box */
+  .stage-photo img { bottom: var(--photo-b, 0); }
+  .stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: var(--photo-b, 0); height: 64px; z-index: 3; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--s-bg)); }
+  .hero-top { padding-top: 16px; }
+  .hero-kicker { display: none; }
+  .scene-ctrl { width: 100%; }
+  .scene-bars { flex: 1; }
+  .scene-bars i { flex: 1; width: auto; }
+  .hero-block { background: var(--s-bg); border-top: 0; padding: 6px var(--px) 26px; }
+  .hero-h1 { font-size: clamp(28px, 8.4vw, 40px); }
+  .hero-actions { margin-top: 20px; gap: 14px; }
+  .hero-actions .link-line { display: none; }
+
+  /* no random crops of the portrait while scrolling: the stage lives in the hero only */
+  .window:not(.window-cta) { display: none; }
+  .window-cta { min-height: 0; height: auto; padding: 0; background: var(--navy-ink); }
+  .cta-card { border: 0; padding: 72px var(--px); background: transparent; }
+
+  .panel { padding: 72px 0; }
+  .panel-head { margin-bottom: 40px; }
+  .manifesto { font-size: 25px; line-height: 1.18; }
+  .profile-grid { margin-top: 48px; gap: 48px; }
+
+  /* compact facts: two columns */
+  .facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 18px; }
+  .facts > div { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
+  .facts dd { font-size: 15px; }
+
+  .practice-btn { grid-template-columns: 30px 1fr 38px; gap: 10px; padding: 16px 0; }
+  .practice-icon { width: 38px; height: 38px; }
+  .practice-panel p { padding-left: 40px; font-size: 16px; }
+
+  /* process: swipeable cards */
+  #process-list { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; border-top: 0;
+    margin: 40px calc(var(--px) * -1) 0; padding: 0 var(--px) 6px; scroll-padding: 0 var(--px); scrollbar-width: none; }
+  #process-list::-webkit-scrollbar { display: none; }
+  #process-list li { flex: 0 0 80%; scroll-snap-align: start; margin: 0; padding: 22px 20px 26px;
+    border: 1px solid var(--line); border-top: 2px solid rgba(255, 255, 255, .55); background: rgba(255, 255, 255, .03); }
+  #process-list .step-num { font-size: 76px; margin-bottom: 18px; }
+
+  .band-strip { padding: 34px 0; }
+  .band-track { font-size: 40px; }
+
+  .map-pending { aspect-ratio: auto; min-height: 150px; }
+  .contact-grid { margin-top: 40px; gap: 48px; }
+  .field input:not([type="checkbox"]), .field textarea, .field select { font-size: 17px; }
+  .form-foot .btn { width: 100%; }
+
+  .foot-grid { grid-template-columns: 1fr 1fr; gap: 36px 20px; }
+  .foot-grid > :first-child { grid-column: 1 / -1; }
+
+  .m-cta { display: flex; position: fixed; z-index: 50; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom));
+    height: 54px; align-items: center; justify-content: space-between; padding: 0 20px;
+    background: var(--ivory); color: var(--navy); font-size: 13px; font-weight: 750; letter-spacing: .14em; text-transform: uppercase;
+    box-shadow: 0 14px 40px rgba(3, 9, 16, .45); transform: translateY(150%); transition: transform .55s var(--ease-out); }
+  .m-cta.is-on { transform: none; }
+  html.menu-open .m-cta { transform: translateY(150%); }
+}
+@media (max-width: 380px) {
+  .btn-label { padding: 0 18px; letter-spacing: .1em; white-space: nowrap; }
+  .hero-actions .btn, .form-foot .btn { font-size: 12px; }
+}
+.hero-actions .btn { flex-shrink: 0; }
