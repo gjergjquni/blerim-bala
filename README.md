@@ -113,7 +113,7 @@ Kodet QR veç e veç: `vizitka/qr-blerimbala.svg` (vektor, për shtyp), `qr-bler
 
 ## Posteri ar mbi të zezë
 
-`poster/`: Zonja e Drejtësisë me ndërtesën e gjykatës, nga imazhi i klientit, me tekst të ri në një ngjyrë ari të vetme (pa shkëlqim): emri, "Avokat" (i madh), telefonat, emaili, monogrami BB, Prishtinë dhe blerimbala.org.
+`poster/`: Zonja e Drejtësisë me ndërtesën e gjykatës, nga imazhi i klientit, me tekst të ri në një ngjyrë ari të vetme (pa shkëlqim): emri, "Avokat" (i madh), telefonat, emaili, www.blerimbala.org, monogrami BB, Prishtinë · Kosovë.
 
 - `blerim-bala-avokat.png` / `.jpg`: 2000 × 2000 px, për Instagram, Facebook dhe WhatsApp.
 - `blerim-bala-avokat-story.png` / `.jpg`: 1080 × 1920 px, për Instagram/Facebook story (burimi: `story.html`). Teksti qëndron jashtë 250 px sipër dhe poshtë, ku aplikacioni vendos butonat e vet.
