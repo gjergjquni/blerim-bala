@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#142536" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- finial -->
+  <circle cx="100" cy="22" r="6" fill="#142536" stroke="none"/>
+  <path d="M100 28 V168"/>
+  <path d="M96 30 H104" />
+  <!-- beam -->
+  <path d="M28 48 Q100 36 172 48"/>
+  <circle cx="100" cy="43" r="4.5" fill="#F2EFE8"/>
+  <circle cx="28" cy="48" r="3" fill="#142536" stroke="none"/>
+  <circle cx="172" cy="48" r="3" fill="#142536" stroke="none"/>
+  <!-- left pan -->
+  <path d="M28 51 L8 112 M28 51 L48 112" stroke-width="2"/>
+  <path d="M4 112 H52 Q48 132 28 132 Q8 132 4 112 Z" fill="#142536" fill-opacity=".08"/>
+  <!-- right pan -->
+  <path d="M172 51 L152 112 M172 51 L192 112" stroke-width="2"/>
+  <path d="M148 112 H196 Q192 132 172 132 Q152 132 148 112 Z" fill="#142536" fill-opacity=".08"/>
+  <!-- base -->
+  <path d="M84 168 H116 L124 182 H76 Z" fill="#142536"/>
+  <path d="M64 186 H136" stroke-width="3"/>
+</svg>
