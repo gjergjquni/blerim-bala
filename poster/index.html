@@ -10,8 +10,7 @@
   @font-face { font-family: "Archivo"; src: url("../assets/fonts/archivo-latin-ext-standard-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-stretch: 62% 125%; font-display: block; unicode-range: U+0100-024F, U+1E00-1EFF; }
 
   :root {
-    --gold: linear-gradient(100deg, #A8802A 0%, #E7C567 22%, #F8E8A8 42%, #D9B444 62%, #A8802A 82%, #E0BC5A 100%);
-    --gold-solid: #E2C264;
+    --gold-solid: #D9B65C;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { background: #000; }
@@ -21,22 +20,23 @@
     background: radial-gradient(55% 45% at 50% 44%, #1A150C 0%, #070604 60%, #000 100%);
     font-family: "Archivo", sans-serif; color: var(--gold-solid);
   }
-  .g { background: var(--gold); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  /* one flat gold for all text, lines and icons */
+  .g { color: var(--gold-solid); }
 
   .name {
     position: absolute; top: 120px; left: 0; right: 0; text-align: center;
     font: 700 150px/1 "Amagro", serif; letter-spacing: .03em;
   }
   .title {
-    position: absolute; top: 315px; left: 0; right: 0;
-    display: flex; align-items: center; justify-content: center; gap: 40px;
-    font: 600 46px/1 "Archivo"; letter-spacing: .38em; text-transform: uppercase;
+    position: absolute; top: 298px; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: center; gap: 56px;
+    font: 700 92px/1 "Archivo"; letter-spacing: .42em; text-transform: uppercase;
   }
-  .title span { margin-right: -.38em; }
-  .rule { width: 190px; height: 2px; background: var(--gold); }
+  .title span { margin-right: -.42em; }
+  .rule { width: 230px; height: 3px; background: var(--gold-solid); }
   .dia { width: 14px; height: 14px; background: var(--gold-solid); transform: rotate(45deg); flex: none; }
 
-  .art { position: absolute; top: 410px; left: 50%; width: 1500px; transform: translateX(-50%); display: block; }
+  .art { position: absolute; top: 430px; left: 50%; width: 1470px; transform: translateX(-50%); display: block; }
 
   .contacts {
     position: absolute; top: 1555px; left: 0; right: 0; text-align: center;
@@ -68,22 +68,22 @@
     </svg>
 
     <h1 class="name g">LL.M. BLERIM BALA</h1>
-    <p class="title"><i class="rule"></i><span class="g">Avokat</span><i class="dia"></i><span class="g">Attorney at Law</span><i class="rule"></i></p>
+    <p class="title"><i class="rule"></i><span class="g">Avokat</span><i class="rule"></i></p>
 
     <img class="art" src="drejtesia-ari.png" alt="Zonja e Drejtësisë mes kolonave të gjykatës">
 
     <div class="contacts">
       <div class="phones">
-        <span class="row"><svg viewBox="0 0 24 24"><path fill="url(#gi)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span class="g">+383 45 743 743</span></span>
+        <span class="row"><svg viewBox="0 0 24 24"><path fill="#D9B65C" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span class="g">+383 45 743 743</span></span>
         <i class="dia"></i>
-        <span class="row"><svg viewBox="0 0 24 24"><path fill="url(#gi)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span class="g">+383 46 100 500</span></span>
+        <span class="row"><svg viewBox="0 0 24 24"><path fill="#D9B65C" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span class="g">+383 46 100 500</span></span>
       </div>
-      <div class="row mail"><svg viewBox="0 0 24 24"><path fill="url(#gi)" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span class="g">avokatblerimbala@gmail.com</span></div>
+      <div class="row mail"><svg viewBox="0 0 24 24"><path fill="#D9B65C" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span class="g">avokatblerimbala@gmail.com</span></div>
     </div>
 
     <div class="foot">
       <span class="g">Prishtinë</span><i class="rule"></i>
-      <img src="../emblema/bb-ari.png" alt="BB">
+      <img src="bb-ari-njengjyre.png" alt="BB">
       <i class="rule"></i><span class="g">blerimbala.org</span>
     </div>
   </div>
