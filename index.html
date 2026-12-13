@@ -26,6 +26,7 @@
     /* decide before first paint whether the intro plays (once per session) */
     (function () {
       var d = document.documentElement; d.className += " js";
+      try { if (localStorage.getItem("bb-mode") === "light") d.className += " light"; } catch (e) {}
       var rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       var seen = false; try { seen = sessionStorage.getItem("bb-intro") === "1"; } catch (e) {}
       if (!rm && !seen) d.className += " intro";
@@ -98,6 +99,10 @@
         <button type="button" data-lang="sq" aria-pressed="true">SQ</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
+      <button class="mode-btn" type="button" data-mode-toggle aria-pressed="false" aria-label="Kalo në pamjen e ndritshme">
+        <svg class="i-moon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
       <button class="hdr-menu" type="button" aria-expanded="false" aria-controls="menu">
         <span class="hdr-menu-label" data-i18n="nav.menu">Menyja</span>
         <span class="hdr-menu-icon" aria-hidden="true"><i></i><i></i></span>

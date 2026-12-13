@@ -33,24 +33,28 @@
     $$("[data-logo]").forEach(function (el) {
       var mode = el.getAttribute("data-logo");
       var html = "";
-      if (mode === "auto") {
-        if (b.logoDark) html += '<img class="logo-dark" src="' + esc(b.logoDark) + '" alt="">';
-        if (b.logoLight) html += '<img class="logo-light" src="' + esc(b.logoLight) + '" alt="">';
-      } else if (b.logoLight) {
-        html = '<img src="' + esc(b.logoLight) + '" alt="">';
-      }
+      /* both files in every slot; the stylesheet shows the one for the mode */
+      if (b.logoDark) html += '<img class="logo-dark" src="' + esc(b.logoDark) + '" alt="">';
+      if (b.logoLight) html += '<img class="logo-light" src="' + esc(b.logoLight) + '" alt="">';
       if (html) el.innerHTML = html; else el.hidden = true;
     });
   })();
 
   /* ------------------------------------------------------------- scenes */
   var sceneWrap = $("#stage-scenes");
-  var THEMES = {
+  var THEMES_DARK = {
     platinum: { bg: "#142536", word: "#FFFFFF", outline: false },
     navy:     { bg: "#0F1D2B", word: "#A9C1D6", outline: false },
     ivory:    { bg: "#1B3046", word: "#FFFFFF", outline: true },
     charcoal: { bg: "#0B1621", word: "#FFFFFF", outline: false }
   };
+  var THEMES_LIGHT = {
+    platinum: { bg: "#F4F1EC", word: "#142536", outline: false },
+    navy:     { bg: "#ECE7DF", word: "#3A6287", outline: false },
+    ivory:    { bg: "#FAF8F4", word: "#142536", outline: true },
+    charcoal: { bg: "#E5DFD5", word: "#142536", outline: false }
+  };
+  var THEMES = root.classList.contains("light") ? THEMES_LIGHT : THEMES_DARK;
   var sceneEls = [], cur = 0, zTop = 1, sceneTimer = null, paused = reduceMotion;
   var bars = $("#scene-bars");
   root.style.setProperty("--scene-ms", SCENE_MS + "ms");
@@ -192,12 +196,40 @@
     var ml = $(".hdr-menu-label"); if (ml) ml.textContent = t(menuOpen ? "nav.close" : "nav.menu");
 
     buildScenes();
+    paintModeButtons();
     buildTicker();
     buildManifesto();
     buildBand();
     renderProfile(); renderPractice(); renderProcess(); renderPubs(); renderContact(); renderAreas();
     $$("[data-split]").forEach(function (el) { if (el.dataset.seen) el.classList.add("is-visible"); });
   }
+  /* ------------------------------------------------------ dark / light */
+  function paintModeButtons() {
+    var light = root.classList.contains("light");
+    $$("[data-mode-toggle]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(light));
+      b.setAttribute("aria-label", t(light ? "mode.toDark" : "mode.toLight"));
+      b.setAttribute("title", t(light ? "mode.toDark" : "mode.toLight"));
+    });
+    var meta = $('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", light ? "#F4F1EC" : "#142536");
+  }
+  function setMode(light) {
+    function apply() {
+      root.classList.toggle("light", light);
+      try { localStorage.setItem("bb-mode", light ? "light" : "dark"); } catch (e) {}
+      THEMES = light ? THEMES_LIGHT : THEMES_DARK;
+      buildScenes();
+      paintModeButtons();
+    }
+    if (reduceMotion) { apply(); return; }
+    root.classList.add("leaving");
+    setTimeout(function () { apply(); root.classList.remove("leaving"); }, 720);
+  }
+  $$("[data-mode-toggle]").forEach(function (b) {
+    b.addEventListener("click", function () { setMode(!root.classList.contains("light")); });
+  });
+
   function setLang(next) {
     if (next === lang || !I18N[next]) return;
     lang = next;
