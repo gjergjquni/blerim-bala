@@ -711,3 +711,7 @@ html.is-ready .hero-actions { animation: rise .9s var(--ease-out) .72s forwards;
 /* no decorative line patterns anywhere */
 .stage-grid { display: none; }
 .map-pending { background-image: none; }
+
+/* hide the page scrollbar (scrolling still works with wheel, touch and keys) */
+html { scrollbar-width: none; -ms-overflow-style: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { width: 0; height: 0; display: none; }
