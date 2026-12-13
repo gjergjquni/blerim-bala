@@ -119,3 +119,11 @@ Kodet QR veç e veç: `vizitka/qr-blerimbala.svg` (vektor, për shtyp), `qr-bler
 - `blerim-bala-avokat-story.png` / `.jpg`: 1080 × 1920 px, për Instagram/Facebook story (burimi: `story.html`). Teksti qëndron jashtë 250 px sipër dhe poshtë, ku aplikacioni vendos butonat e vet.
 - `drejtesia-ari.png`: vetëm figura dhe ndërtesa, me sfond transparent.
 - `index.html`: burimi; për ndryshime në tekst redakto këtë dhe bëj sërish pamjen 2000 × 2000.
+
+## Baneri për zyrën
+
+`banner/`: baneri i klientit në të njëjtin format (1600 × 356, raporti 4.49 : 1), me ngjyra të njëtrajtshme ari mbi të zezë dhe www.blerimbala.org.
+
+- `blerim-bala-baner.png` / `.jpg`: 6400 × 1424 px (4 herë formati origjinal).
+- `drejtesia-banner.png`: figura e Drejtësisë e ngjyrosur në ar, me sfond transparent.
+- `index.html`: burimi; për ndryshime redakto këtë dhe bëj sërish pamjen me `deviceScaleFactor: 4`.

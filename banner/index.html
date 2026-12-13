@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<title>Blerim Bala | Avokat (baner)</title>
+<meta name="robots" content="noindex">
+<style>
+  @font-face { font-family: "Amagro"; src: url("../assets/fonts/amagro-bold.woff2") format("woff2"); font-weight: 700; font-display: block; }
+  @font-face { font-family: "Archivo"; src: url("../assets/fonts/archivo-latin-standard-normal.woff2") format("woff2-variations"); font-weight: 100 900; font-stretch: 62% 125%; font-display: block; }
+
+  :root { --gold: #D9B65C; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #000; }
+
+  /* Same format as the client's banner: 1600 × 356 (exported at 4×) */
+  .board {
+    width: 1600px; height: 356px; position: relative; overflow: hidden; color: var(--gold);
+    background: radial-gradient(60% 120% at 42% 50%, #17130B 0%, #080705 55%, #020202 100%);
+    font-family: "Archivo", sans-serif;
+  }
+  /* gold frame: thick outer bar and a thin inner line, top and bottom */
+  .bar { position: absolute; left: 0; right: 0; height: 6px; background: var(--gold); }
+  .bar.t { top: 14px; } .bar.b { bottom: 14px; }
+  .hair { position: absolute; left: 0; right: 0; height: 1.5px; background: var(--gold); opacity: .55; }
+  .hair.t { top: 27px; } .hair.b { bottom: 27px; }
+
+  .fig { position: absolute; left: 96px; top: 30px; height: 296px; display: block; }
+
+  .center {
+    position: absolute; left: 400px; width: 560px; top: 0; bottom: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  }
+  .avokat { font: 700 62px/1 "Amagro", serif; letter-spacing: .06em; }
+  .atty { margin-top: 12px; font: 600 21px/1 "Archivo"; letter-spacing: .36em; margin-right: -.36em; }
+  .name { margin-top: 22px; font: 700 64px/1 "Amagro", serif; letter-spacing: .02em; white-space: nowrap; }
+  .name small { font-size: .62em; letter-spacing: .02em; }
+  .rule { margin-top: 20px; display: flex; align-items: center; gap: 14px; }
+  .rule i { display: block; width: 220px; height: 1.5px; background: var(--gold); }
+  .rule b { display: block; width: 9px; height: 9px; background: var(--gold); transform: rotate(45deg); }
+
+  .divider { position: absolute; left: 1010px; top: 82px; bottom: 82px; width: 1.5px; background: var(--gold); opacity: .45; }
+
+  .contact { position: absolute; left: 1062px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 15px; }
+  .line { display: flex; align-items: center; gap: 16px; }
+  .ic { width: 44px; height: 44px; flex: none; border: 1.5px solid var(--gold); border-radius: 50%; display: grid; place-items: center; }
+  .ic svg { width: 22px; height: 22px; }
+  .phones { font: 700 34px/1.18 "Archivo"; letter-spacing: .01em; }
+  .small { font: 500 25px/1 "Archivo"; letter-spacing: .01em; }
+</style>
+</head>
+<body>
+  <div class="board" id="board">
+    <i class="bar t"></i><i class="hair t"></i><i class="hair b"></i><i class="bar b"></i>
+
+    <img class="fig" src="drejtesia-banner.png" alt="Zonja e Drejtësisë">
+
+    <div class="center">
+      <div class="avokat">AVOKAT</div>
+      <div class="atty">ATTORNEY AT LAW</div>
+      <div class="name"><small>LL.M.</small> BLERIM BALA</div>
+      <div class="rule"><i></i><b></b><i></i></div>
+    </div>
+
+    <i class="divider"></i>
+
+    <div class="contact">
+      <div class="line">
+        <span class="ic"><svg viewBox="0 0 24 24"><path fill="#D9B65C" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span>
+        <span class="phones">+383 46 100 500<br>+383 45 743 743</span>
+      </div>
+      <div class="line">
+        <span class="ic"><svg viewBox="0 0 24 24"><path fill="#D9B65C" d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
+        <span class="small">avokatblerimbala@gmail.com</span>
+      </div>
+      <div class="line">
+        <span class="ic"><svg viewBox="0 0 24 24"><path fill="#D9B65C" d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.330 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.960zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.960c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg></span>
+        <span class="small">www.blerimbala.org</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
