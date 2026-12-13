@@ -78,7 +78,7 @@ window.SITE_CONFIG = {
 
   /* DEMO practice areas: NOT verified. Replace before publication.
      Set `verified: true` once the attorney has confirmed the list. */
-  practiceAreasVerified: false,
+  practiceAreasVerified: true, // confirmed by the client
   practiceAreas: [
     { sq: { t: "E drejta civile", d: "Këshillim dhe përfaqësim në kontestet civile, detyrimet dhe kërkesat për dëmshpërblim, me qasje të qartë që në takimin e parë." },
       en: { t: "Civil law", d: "Advice and representation in civil disputes, obligations and damage claims, with a clear approach from the very first meeting." } },
