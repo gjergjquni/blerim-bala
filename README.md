@@ -11,7 +11,7 @@ assets/css/style.css    Gjithë dizajni (ngjyrat, tipografia, responsive)
 assets/js/config.js     ← TË GJITHA të dhënat e klientit dhe përkthimet. Redakto vetëm këtë.
 assets/js/main.js       Slider-i, gjuha, menyja, accordion, formulari
 assets/img/             Portreti (PNG + WebP), favicon, imazhi për Open Graph
-assets/fonts/           Archivo + Instrument Serif (OFL)
+assets/fonts/           Amagro Bold (licencë komerciale) + Archivo (OFL)
 ```
 
 ## Nisja lokale
@@ -28,13 +28,15 @@ Hape http://localhost:8080
 2. Framework preset: **Other**. Build command: bosh. Output directory: `.`
 3. Deploy.
 
-## Tipografia
+## Tipografia dhe ngjyrat
 
-- **Archivo** (variable, boshtet `wght` 100–900 dhe `wdth` 62–125%): titujt e kondensuar dhe fjalët gjigante.
-  Gjerësia e shkronjave llogaritet me JS që çdo fjalë ta mbushë saktë ekranin.
-- **Instrument Serif Italic**: theksimet editoriale.
+- **Amagro Bold** (Fabio Servolo): titujt, fjalët e mëdha të hero-s, emri në footer. Ka vetëm shkronja të mëdha.
+  Madhësia e fjalëve llogaritet me JS që çdo fjalë ta mbushë gjerësinë pa e prekur portretin.
+  Licenca (`assets/fonts/Amagro-LICENSE.txt`) lejon përdorim personal e komercial, kërkon kredit për autorin
+  (është në footer) dhe **ndalon shpërndarjen e fontit** — mbaje repo-n private.
+- **Archivo** (OFL): paragrafët, menyja, butonat.
 
-Të dyja janë OFL (falas edhe për përdorim komercial) dhe të vendosura lokalisht në `assets/fonts/`.
+Ngjyrat: sfond navy (`#142536` dhe nuancat `#0F1D2B`, `#1B3046`, `#0B1621`), tekst i bardhë, theks blu i zbehtë `#A9C1D6`.
 
 ## Logoja
 
@@ -49,11 +51,11 @@ Shfaqet në header (ndërrohet automatikisht sipas sfondit), në intro dhe në f
 ## Skenat e hero-s
 
 Portreti qëndron statik; pas tij ndërrohen 4 skena çdo 3.6 sekonda (`SITE_SCENES` në `config.js`:
-fjala, nënteksti dhe ngjyra). Vizitori mund t'i ndalë me butonin pauzë; me *reduced motion* nuk ndërrohen vetë.
+fjala, nënteksti dhe nuanca e navy-t). Portreti vendoset gjithmonë poshtë fjalës së madhe, që të mos mbivendosen. Vizitori mund t'i ndalë me butonin pauzë; me *reduced motion* nuk ndërrohen vetë.
 
 ## Portreti
 
-`assets/img/blerim-bala-portrait.png` (+ `.webp`, `-600.webp`) — bardh e zi, pa sfond, nga origjinali `blerim-bala-original.png` (1254×1254).
+`assets/img/blerim-bala-portrait.png` (+ `.webp`, `-600.webp`) — me ngjyra, pa sfond, nga `blerim-bala-original-color.png` (1254×1207).
 Për ta zëvendësuar me foto më cilësore, ruaj PNG-në e re me sfond transparent me të njëjtin emër
 dhe rigjenero WebP-të.
 

@@ -126,6 +126,7 @@ window.SITE_SCENES = [
    ========================================================================== */
 window.SITE_I18N = {
   sq: {
+    "credit.font": "Tipografia: Amagro nga Fabio Servolo",
     "meta.title": "Blerim Bala — Avokat në Prishtinë",
     "meta.description": "Blerim Bala, avokat në Prishtinë. Këshillim dhe përfaqësim ligjor me përkushtim, profesionalizëm dhe konfidencialitet.",
     "skip": "Kalo te përmbajtja",
@@ -222,6 +223,7 @@ window.SITE_I18N = {
     "footer.top": "Kthehu lart"
   },
   en: {
+    "credit.font": "Typeface: Amagro by Fabio Servolo",
     "meta.title": "Blerim Bala — Attorney at Law in Prishtina",
     "meta.description": "Blerim Bala, attorney at law in Prishtina, Kosovo. Legal advice and representation with commitment, professionalism and confidentiality.",
     "skip": "Skip to content",

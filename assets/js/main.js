@@ -46,10 +46,10 @@
   /* ------------------------------------------------------------- scenes */
   var sceneWrap = $("#stage-scenes");
   var THEMES = {
-    platinum: { bg: "#E4E1DC", word: "#142536", outline: false },
-    navy:     { bg: "#142536", word: "#98764E", outline: false },
-    ivory:    { bg: "#FAF9F6", word: "#142536", outline: true },
-    charcoal: { bg: "#191C20", word: "#E4E1DC", outline: false }
+    platinum: { bg: "#142536", word: "#FFFFFF", outline: false },
+    navy:     { bg: "#0F1D2B", word: "#A9C1D6", outline: false },
+    ivory:    { bg: "#1B3046", word: "#FFFFFF", outline: true },
+    charcoal: { bg: "#0B1621", word: "#FFFFFF", outline: false }
   };
   var sceneEls = [], cur = 0, zTop = 1, sceneTimer = null, paused = reduceMotion;
   var bars = $("#scene-bars");
@@ -76,46 +76,36 @@
     setCaption();
   }
 
-  /* fit a word to a width by varying the font's width axis (62–125%) */
+  /* fit a word to a width by font size (Amagro has a single static weight) */
   var meter = document.createElement("span");
-  meter.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;left:-9999px;top:0;font-family:Archivo,sans-serif;text-transform:uppercase;line-height:1";
+  meter.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;left:-9999px;top:0;font-family:Amagro,serif;font-weight:700;text-transform:uppercase;line-height:1;font-size:100px";
   document.body.appendChild(meter);
-  function measure(text, fs, stretch, weight) {
-    meter.style.fontSize = fs + "px"; meter.style.fontStretch = stretch + "%"; meter.style.fontWeight = weight;
-    meter.textContent = text;
-    return meter.getBoundingClientRect().width;
-  }
-  function fit(text, target, baseFs, minFs, weight) {
-    var lo = 62, hi = 125;
-    var wMin = measure(text, baseFs, lo, weight), wMax = measure(text, baseFs, hi, weight);
-    if (wMax <= target) { // too short even at widest: grow the size a little
-      return { fs: Math.min(baseFs * 1.25, baseFs * target / wMax), st: hi, over: 0 };
-    }
-    if (wMin > target) { // too long even at narrowest: shrink, then pan
-      var fs = Math.max(minFs, baseFs * target / wMin);
-      var w = measure(text, fs, lo, weight);
-      return { fs: fs, st: lo, over: Math.max(0, w - target) };
-    }
-    for (var k = 0; k < 12; k++) {
-      var mid = (lo + hi) / 2;
-      if (measure(text, baseFs, mid, weight) > target) hi = mid; else lo = mid;
-    }
-    return { fs: baseFs, st: lo, over: 0 };
+  function measure(text) { meter.textContent = text; return meter.getBoundingClientRect().width / 100; }
+  function fit(text, target, maxFs, minFs) {
+    var fs = Math.min(maxFs, target / measure(text));
+    if (fs >= minFs) return { fs: fs, over: 0 };
+    return { fs: minFs, over: Math.max(0, measure(text) * minFs - target) };
   }
   function fitScenes() {
     var px = parseFloat(getComputedStyle($(".hero-top")).paddingLeft) || 24;
-    var target = window.innerWidth - px * 2;
-    var mobile = window.innerWidth <= 760;
-    var base = mobile ? window.innerWidth * 0.34 : Math.min(window.innerHeight * 0.31, window.innerWidth * 0.26);
-    var minFs = mobile ? window.innerWidth * 0.24 : base * 0.55;
+    var vw = window.innerWidth, vh = window.innerHeight, mobile = vw <= 760;
+    var target = vw - px * 2;
+    var maxFs = mobile ? vw * 0.2 : Math.min(vh * 0.2, vw * 0.15);
+    var minFs = maxFs * 0.62;
+    var bottom = 0;
     sceneEls.forEach(function (el, i) {
-      var r = fit(L(SCENES[i]).w, target, base, minFs, 900);
+      var r = fit(L(SCENES[i]).w, target, maxFs, minFs);
       var w = $(".scene-word", el);
       w.style.fontSize = r.fs + "px";
-      w.style.fontStretch = r.st + "%";
       el.classList.toggle("is-long", r.over > 0);
       el.style.setProperty("--shift", (-r.over) + "px");
+      bottom = Math.max(bottom, w.getBoundingClientRect().bottom);
     });
+    /* the portrait always starts below the big word: the two never touch */
+    var gap = mobile ? 14 : 28;
+    var room = vh - bottom - gap;
+    var cap = mobile ? vh * 0.8 : Math.min(vh * 0.9, vw * 0.56);
+    root.style.setProperty("--photo-h", Math.round(Math.max(mobile ? 260 : 320, Math.min(cap, room))) + "px");
   }
 
   function setTheme(i) {
@@ -390,10 +380,12 @@
   function fitFooter() {
     var span = $("span", footGiant), txt = "Blerim Bala";
     var px = parseFloat(getComputedStyle(footGiant).paddingLeft) || 24;
-    var r = fit(txt, footGiant.clientWidth - px * 2 - 2, window.innerWidth * 0.2, 20, 900);
-    footGiant.style.fontSize = r.fs + "px";
-    footGiant.style.fontStretch = r.st + "%";
+    var r = fit(txt, footGiant.clientWidth - px * 2 - 2, window.innerWidth * 0.2, 20);
     if (!span.dataset.built) { span.innerHTML = chars(txt); span.dataset.built = "1"; }
+    footGiant.style.fontSize = r.fs + "px";
+    /* correct against the real rendered width (per-letter spans space differently) */
+    var target = footGiant.clientWidth - px * 2 - 2, real = span.getBoundingClientRect().width;
+    if (real > 0) footGiant.style.fontSize = (r.fs * Math.min(1.2, target / real)) + "px";
   }
 
   /* ------------------------------------------------- scroll-linked FX */
