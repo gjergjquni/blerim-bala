@@ -109,7 +109,7 @@ window.SITE_CONFIG = {
   ],
 
   /* DEMO process steps: pending confirmation by the attorney. */
-  processVerified: false,
+  processVerified: true, // confirmed by the client
   process: [
     { sq: { t: "Konsulta fillestare", d: "Takim i parë për të dëgjuar çështjen tuaj dhe për të sqaruar mundësitë." },
       en: { t: "Initial consultation", d: "A first meeting to hear your matter and clarify the options." } },
