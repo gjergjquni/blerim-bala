@@ -91,5 +91,6 @@ Para publikimit vendose `false`: çdo gjë e pakonfirmuar fshihet.
 
 ## Vizitka
 
-`vizitka/index.html`: vizitka interaktive (kthehet me klik, anon sipas miut). Butoni *Shtyp / PDF* jep dy faqe
+`vizitka/index.html`: vizitka interaktive (kthehet me klik, anon sipas miut), me kod QR për https://www.blerimbala.org/ në anën e pasme. Butoni *Shtyp / PDF* jep dy faqe
 85×55 mm me 3 mm bleed (91×61 mm), gati për shtypshkronjë. `vizitka/blerim-bala-vizitka.pdf` është i gjeneruar nga e njëjta faqe.
+Kodet QR veç e veç: `vizitka/qr-blerimbala.svg` (vektor, për shtyp), `qr-blerimbala.png` (navy) dhe `qr-blerimbala-bardhezi.png` (bardh e zi).

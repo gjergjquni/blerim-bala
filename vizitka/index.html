@@ -122,15 +122,17 @@
     .back .head h2 { font: 700 3.4cqw/1 var(--display); letter-spacing: .02em; margin-left: 2.4cqw; margin-right: auto; }
     .back .head small { font: 500 1.9cqw/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; opacity: .6; }
 
-    .articles { position: absolute; left: 9cqw; right: 7cqw; top: 33cqh; list-style: none; display: grid; gap: 4.6cqh; }
-    .articles li { display: grid; grid-template-columns: 19cqw 1fr; align-items: baseline; }
+    .articles { position: absolute; left: 9cqw; right: 30cqw; top: 31.5cqh; list-style: none; display: grid; gap: 3.4cqh; }
+    .qr { position: absolute; right: 6cqw; top: 30.5cqh; width: 20cqw; padding: 1cqw; background: var(--paper); text-align: center; color: inherit; text-decoration: none; }
+    .qr img { display: block; width: 100%; aspect-ratio: 1; }
+    .qr span { display: block; margin-top: 1.6cqh; font: 600 1.55cqw/1 var(--sans); letter-spacing: .12em; color: rgba(20,37,54,.7); }
+    .articles li { display: grid; grid-template-columns: 15.5cqw 1fr; align-items: baseline; }
     .articles .n {
       font: 600 1.85cqw/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: rgba(20,37,54,.55);
     }
     .articles .n em { font-style: normal; font: 700 2cqw/1 var(--display); color: var(--ink); letter-spacing: 0; margin-right: .6cqw; }
-    .articles .v { font: 500 2.95cqw/1.35 var(--sans); font-stretch: 92%; }
+    .articles .v { font: 500 2.8cqw/1.3 var(--sans); font-stretch: 92%; }
     .articles .v a { color: inherit; text-decoration: none; }
-    .articles .v .sep { color: rgba(20,37,54,.35); padding: 0 .8cqw; }
 
     .fine {
       position: absolute; left: 9cqw; right: 7cqw; bottom: 8cqh;
@@ -194,12 +196,16 @@
           </header>
           <ol class="articles">
             <li><span class="n"><em>1</em>Telefoni</span>
-              <span class="v"><a href="tel:+38345743743">+383 45 743 743</a><span class="sep">/</span><a href="tel:+38346100500">+383 46 100 500</a></span></li>
+              <span class="v"><a href="tel:+38345743743">+383 45 743 743</a><br><a href="tel:+38346100500">+383 46 100 500</a></span></li>
             <li><span class="n"><em>2</em>Email</span>
               <span class="v"><a href="mailto:avokatblerimbala@gmail.com">avokatblerimbala@gmail.com</a></span></li>
             <li><span class="n"><em>3</em>Zyra</span>
               <span class="v">Rr. Qamil Hoxha, Hyrja 5, Kati II, nr. 5<br>10000 Prishtinë, Kosovë</span></li>
           </ol>
+          <a class="qr" href="https://www.blerimbala.org/" aria-label="Faqja e internetit: blerimbala.org">
+            <img src="qr-blerimbala.svg" alt="Kod QR për blerimbala.org">
+            <span>blerimbala.org</span>
+          </a>
           <footer class="fine">
             <span><i>Dispozitë përfundimtare:</i><br>çdo bisedë mbetet konfidenciale.</span>
             <span class="areas">Civile · Penale · Familjare · Pune<br>Tregtare · Pronësore · Kontrata</span>
@@ -223,6 +229,7 @@
     card.addEventListener("click", flip);
     card.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); } });
     document.getElementById("flip").addEventListener("click", flip);
+    document.querySelector(".qr").addEventListener("click", e => e.stopPropagation());
     document.getElementById("print").addEventListener("click", () => window.print());
 
     if (!reduce) {
