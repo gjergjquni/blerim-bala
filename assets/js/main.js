@@ -53,7 +53,6 @@
   };
   var sceneEls = [], cur = 0, zTop = 1, sceneTimer = null, paused = reduceMotion;
   var bars = $("#scene-bars");
-  $("#scene-total").textContent = pad(SCENES.length);
   root.style.setProperty("--scene-ms", SCENE_MS + "ms");
 
   function buildScenes() {
@@ -69,7 +68,7 @@
       sceneWrap.appendChild(el);
       return el;
     });
-    bars.innerHTML = SCENES.map(function () { return "<i></i>"; }).join("");
+    if (bars) bars.innerHTML = SCENES.map(function () { return "<i></i>"; }).join("");
     fitScenes();
     setTheme(cur);
     paintBars();
@@ -123,12 +122,13 @@
     root.classList.add("theme-" + SCENES[i].theme);
   }
   function paintBars() {
+    if (!bars) return;
     $$("i", bars).forEach(function (b, i) {
       b.classList.toggle("done", i < cur);
       b.classList.remove("on");
       if (i === cur) { void b.offsetWidth; b.classList.add("on"); }
     });
-    $("#scene-cur").textContent = pad(cur + 1);
+    var c = $("#scene-cur"); if (c) c.textContent = pad(cur + 1);
   }
   function setCaption() {
     $("#hero-caption").innerHTML = '<b>' + pad(cur + 1) + "</b><span>" + esc(L(SCENES[cur]).c) + "</span>";
@@ -164,7 +164,6 @@
     if (p) clearTimeout(sceneTimer); else { paintBars(); schedule(); }
   }
   toggleBtn.addEventListener("click", function () { setPaused(!paused); });
-  $("#scene-next").addEventListener("click", function () { showScene(cur + 1); });
   var hiddenPause = false;
   document.addEventListener("visibilitychange", function () {
     if (document.hidden && !paused) { hiddenPause = true; setPaused(true); }

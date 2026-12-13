@@ -693,3 +693,17 @@ html.is-ready .hero-actions { animation: rise .9s var(--ease-out) .72s forwards;
   .hero-actions .btn, .form-foot .btn { font-size: 12px; }
 }
 .hero-actions .btn { flex-shrink: 0; }
+
+/* Scene controls are not shown. The pause button stays for keyboard and
+   screen-reader users (WCAG 2.2.2) and only appears while it has focus. */
+.scene-pause-sr { position: absolute; right: var(--px); top: calc(var(--hdr) + 14px); z-index: 5; background: var(--ivory); color: var(--navy); border-color: var(--ivory);
+  clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.scene-pause-sr:focus-visible { clip-path: none; width: 34px; height: 34px; overflow: visible; }
+
+/* Location section: office details beside the map */
+.location-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(40px, 6vw, 120px); align-items: start; margin-top: clamp(56px, 7vw, 120px); }
+.location-grid .map { margin-top: 0; }
+.location-grid .map-pending { aspect-ratio: 16 / 10; }
+@media (max-width: 1180px) { .location-grid { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .location-grid { margin-top: 40px; gap: 32px; } .location-grid .map-pending { aspect-ratio: auto; min-height: 170px; } }
+#contact-form { scroll-margin-top: 60px; } /* includes the 30px reveal offset */
