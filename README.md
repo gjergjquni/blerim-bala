@@ -110,3 +110,11 @@ Kodet QR veç e veç: `vizitka/qr-blerimbala.svg` (vektor, për shtyp), `qr-bler
 - PNG: 2000 × 2000 px, sfond transparent. PDF: 100 × 100 mm, imazh 4000 × 4000 px (rreth 1000 dpi), për shtyp.
 - Për ta ndryshuar: redakto `emblema/burimi/gjenero.py` (ngjyrat te `THEMES`, figura e Drejtësisë te `justitia.py`) dhe ekzekuto `python3 emblema/burimi/gjenero.py`. Ky skript krijon vetëm SVG-të; PNG dhe PDF duhen eksportuar sërish prej tyre.
 - SVG-të marrin fontet nga `assets/fonts/` dhe monogramin nga `emblema/bb-ari.png` / `bb-krem.png`; përdori brenda repo-s ose përdor PNG/PDF jashtë saj.
+
+## Posteri ar mbi të zezë
+
+`poster/`: Zonja e Drejtësisë me ndërtesën e gjykatës, nga imazhi i klientit, me tekst të ri: emri, "Avokat · Attorney at Law", telefonat, emaili, monogrami BB, Prishtinë dhe blerimbala.org.
+
+- `blerim-bala-avokat.png` / `.jpg`: 2000 × 2000 px, për Instagram, Facebook dhe WhatsApp.
+- `drejtesia-ari.png`: vetëm figura dhe ndërtesa, me sfond transparent.
+- `index.html`: burimi; për ndryshime në tekst redakto këtë dhe bëj sërish pamjen 2000 × 2000.
