@@ -43,13 +43,12 @@
   (function () {
     /* 19 Dec 2026, 00:00 in Prishtina (CET, UTC+1) */
     var LAUNCH = Date.UTC(2026, 11, 18, 23, 0, 0);
-    var SITE = "faqja.html";
     var el = { d: document.getElementById("d"), h: document.getElementById("h"),
                m: document.getElementById("m"), s: document.getElementById("s") };
     function pad(n) { return (n < 10 ? "0" : "") + n; }
     function tick() {
       var left = LAUNCH - Date.now();
-      if (left <= 0) { location.replace(SITE); return; }
+      if (left <= 0) { setTimeout(function () { location.reload(); }, 60000); return; }
       var t = Math.floor(left / 1000);
       el.d.textContent = pad(Math.floor(t / 86400));
       el.h.textContent = pad(Math.floor(t / 3600) % 24);

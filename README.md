@@ -89,9 +89,9 @@ Para publikimit vendose `false`: çdo gjë e pakonfirmuar fshihet.
   Pa endpoint, formulari e validon kërkesën dhe i thotë vizitorit qartë se ajo **nuk** është dërguar.
 - **Harta**: iframe i Google Maps, sapo të konfirmohet adresa.
 
-## Faqja "Së shpejti" (deri më 19 dhjetor 2026)
+## Faqja "Së shpejti" (faqja e plotë publikohet më 18 dhjetor 2026, ora 20:00)
 
 - `index.html` tani është faqja "Së shpejti" me numërim mbrapsht (stili: `assets/css/soon.css`).
-- Faqja e plotë është përkohësisht te `faqja.html`.
-- Kur numërimi arrin në zero, vizitori dërgohet vetë te `faqja.html`.
-- Për lansim: `git mv -f faqja.html index.html`, fshi `assets/css/soon.css`, commit dhe push në `main`.
+- Faqja e plotë NUK është e publikuar. Ruhet në historinë e git-it, te commit-i `1bbe2ef`, si `faqja.html`.
+- Numërimi shkon deri më 19 dhjetor 00:00; faqja e plotë publikohet më herët, më 18 dhjetor në 20:00.
+- Për lansim: `git show 1bbe2ef:faqja.html > index.html`, fshi `assets/css/soon.css`, commit dhe push në `main`.
