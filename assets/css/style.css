@@ -106,7 +106,7 @@ html.intro .intro-curtain { display: block; position: fixed; inset: 0; z-index: 
   position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px;
   color: var(--ivory); text-align: center; transition: opacity .4s var(--ease), transform .8s var(--ease-io);
 }
-.ic-logo img { width: 72px; height: auto; margin-bottom: 8px; }
+.ic-logo img { width: 96px; height: auto; margin-bottom: 8px; }
 .ic-name { font-size: clamp(40px, 8vw, 132px); font-weight: 850; font-stretch: 70%; text-transform: uppercase; line-height: .85; letter-spacing: -.01em; }
 .ic-count { font-size: 13px; font-weight: 600; letter-spacing: .3em; color: var(--bronze-lt); font-variant-numeric: tabular-nums; }
 .ic-role { font-family: var(--serif); font-style: italic; font-size: 22px; color: rgba(250,249,246,.7); }

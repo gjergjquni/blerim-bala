@@ -20,8 +20,8 @@ window.SITE_CONFIG = {
      logoDark  = navy version for light backgrounds
      logoLight = ivory version for dark backgrounds                      */
   brand: {
-    logoDark: "",
-    logoLight: ""
+    logoDark: "assets/img/logo-dark.png",
+    logoLight: "assets/img/logo-light.png"
   },
 
   person: {
