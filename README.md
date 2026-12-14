@@ -124,7 +124,21 @@ Kodet QR veç e veç: `vizitka/qr-blerimbala.svg` (vektor, për shtyp), `qr-bler
 
 `banner/`: baneri i klientit në të njëjtin format (1600 × 356, raporti 4.49 : 1), me ngjyra të njëtrajtshme ari mbi të zezë dhe www.blerimbala.org.
 
-- `final reklame.pdf`: versioni final për shtyp, në të njëjtin format (faqe 423 × 94 mm, vektor; shtypshkronja e zmadhon pa humbje teksti).
+- `final reklame.pdf`: versioni final për shtyp, në të njëjtin format (faqe 423 × 94 mm). I gjithë teksti është kthyer në vija vektoriale (curves), pa fonte brenda, që hapet saktë edhe në CorelDRAW.
 - `blerim-bala-baner.png` / `.jpg`: 6400 × 1424 px (4 herë formati origjinal).
 - `drejtesia-banner.png`: figura e Drejtësisë e ngjyrosur në ar, me sfond transparent.
 - `index.html`: burimi; për ndryshime redakto këtë dhe bëj sërish pamjen me `deviceScaleFactor: 4`.
+
+### PDF për shtyp: teksti në curves
+
+Chrome e fut fontin Archivo në PDF si "Type 3", që CorelDRAW nuk e shfaq (numrat dhe emaili mungojnë). Prandaj PDF-të për shtyp (`banner/final reklame.pdf`, `vizitka/*.pdf`) kalohen nga Ghostscript, që i kthen të gjitha shkronjat në vija dhe nuk i ngjesh imazhet:
+
+```bash
+gs -q -dNOPAUSE -dBATCH -dSAFER -sDEVICE=pdfwrite -dNoOutputFonts -dCompatibilityLevel=1.4 \
+   -dAutoRotatePages=/None -dDownsampleColorImages=false -dDownsampleGrayImages=false \
+   -dAutoFilterColorImages=false -dAutoFilterGrayImages=false \
+   -dColorImageFilter=/FlateEncode -dGrayImageFilter=/FlateEncode \
+   -sOutputFile=dalja.pdf hyrja.pdf
+```
+
+Kontrollo me `pdffonts dalja.pdf`: lista duhet të jetë bosh.
