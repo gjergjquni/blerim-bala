@@ -102,6 +102,8 @@ Para publikimit vendose `false`: çdo gjë e pakonfirmuar fshihet.
 
 Kodet QR veç e veç: `vizitka/qr-blerimbala.svg` (vektor, për shtyp), `qr-blerimbala.png` (navy) dhe `qr-blerimbala-bardhezi.png` (bardh e zi).
 
+Në anën e pasme, djathtas, është Zonja e Drejtësisë si gravurë vektoriale (`vizitka/drejtesia.svg`), e nxjerrë nga figura e artë e klientit.
+
 **Variante të anës së pasme** (figura e zbehtë në sfond në vend të §): `vizitka/?wm=bb` (monogrami BB) dhe `vizitka/?wm=peshore` (peshorja). Skedarët e shtypit (vektor, pa fonte) janë në `vizitka/varianti-bb/` dhe `vizitka/varianti-peshore/`; faqja e parë është e njëjtë.
 
 ## Emblema (vula e rrumbullakët)
