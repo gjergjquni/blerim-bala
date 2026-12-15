@@ -94,7 +94,7 @@ Para publikimit vendose `false`: çdo gjë e pakonfirmuar fshihet.
 `vizitka/index.html`: vizitka interaktive (kthehet me klik, anon sipas miut), me kod QR për https://www.blerimbala.org/ lart djathtas në anën e përparme.
 
 - `vizitka/blerim-bala-vizitka.pdf`: madhësia standarde EU/UK **85 × 55 mm**, dy faqe (para, mbrapa). Butoni *Shtyp / PDF* jep të njëjtën madhësi.
-- `vizitka/blerim-bala-vizitka-bleed-3mm.pdf`: e njëjta kartë 91 × 61 mm, me 3 mm bleed në çdo skaj, për shtypshkronjat që e kërkojnë. Pas prerjes del 85 × 55 mm.
+- `vizitka/BLERIM-BALA-VIZITKA-FINAL-PRINT.pdf` (**skedari final për shtyp**): e njëjta kartë 91 × 61 mm, me 3 mm bleed në çdo skaj, për shtypshkronjat që e kërkojnë. Pas prerjes del 85 × 55 mm.
 
 - **Për shtypshkronjën (100% vektor):** të dy PDF-të e vizitkës nuk kanë asnjë font e asnjë imazh brenda. Teksti është në curves dhe logoja BB është vektor (`vizitka/bb-logo.svg`, e gjurmuar nga `assets/img/logo-original.png`). Hapen saktë në CorelDRAW, Illustrator dhe në çdo RIP.
 - `vizitka/vizitka-para-bleed-3mm.eps`, `vizitka/vizitka-mbrapa-bleed-3mm.eps`: të njëjtat anë si EPS vektor, për shtypshkronjat që i duan veç e veç.
@@ -104,7 +104,7 @@ Kodet QR veç e veç: `vizitka/qr-blerimbala.svg` (vektor, për shtyp), `qr-bler
 
 Në anën e pasme, djathtas, është Zonja e Drejtësisë si gravurë vektoriale (`vizitka/drejtesia.svg`), e nxjerrë nga figura e artë e klientit.
 
-**Variante të anës së pasme** (figura e zbehtë në sfond në vend të §): `vizitka/?wm=bb` (monogrami BB) dhe `vizitka/?wm=peshore` (peshorja). Skedarët e shtypit (vektor, pa fonte) janë në `vizitka/varianti-bb/` dhe `vizitka/varianti-peshore/`; faqja e parë është e njëjtë.
+Figura e zbehtë në sfond të anës së pasme është monogrami **BB** (versioni final). Variante: `vizitka/?wm=paragraf` (§) dhe `vizitka/?wm=peshore` (peshorja; skedarët e shtypit në `vizitka/varianti-peshore/`).
 
 ## Emblema (vula e rrumbullakët)
 

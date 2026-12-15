@@ -203,7 +203,7 @@
       <section class="face back" aria-label="Ana e pasme">
         <div class="inner">
           <div class="wm" aria-hidden="true">§</div>
-          <!-- alternative back watermarks: ?wm=bb or ?wm=peshore -->
+          <!-- back watermarks: BB (default), ?wm=paragraf for §, ?wm=peshore for the scales -->
           <svg class="wm-alt wm-bb" viewBox="500 293 2689 2887" aria-hidden="true"><use href="#bb-glyph"/></svg>
           <svg class="wm-alt wm-peshore" viewBox="0 0 200 200" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="100" cy="22" r="6" class="f"/><path d="M100 28 V168 M96 30 H104 M28 48 Q100 36 172 48" stroke-width="3"/>
@@ -239,7 +239,8 @@
   </main>
 
   <script>
-    const wm = new URLSearchParams(location.search).get("wm");
+    // back watermark: BB monogram by default; ?wm=paragraf shows §, ?wm=peshore the scales
+    const wm = new URLSearchParams(location.search).get("wm") || "bb";
     if (wm === "bb" || wm === "peshore") document.body.classList.add("wm-is-" + wm);
     const card = document.getElementById("card");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
