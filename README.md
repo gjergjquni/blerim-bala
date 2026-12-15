@@ -102,6 +102,8 @@ Para publikimit vendose `false`: çdo gjë e pakonfirmuar fshihet.
 
 Kodet QR veç e veç: `vizitka/qr-blerimbala.svg` (vektor, për shtyp), `qr-blerimbala.png` (navy) dhe `qr-blerimbala-bardhezi.png` (bardh e zi).
 
+**Variante të anës së pasme** (figura e zbehtë në sfond në vend të §): `vizitka/?wm=bb` (monogrami BB) dhe `vizitka/?wm=peshore` (peshorja). Skedarët e shtypit (vektor, pa fonte) janë në `vizitka/varianti-bb/` dhe `vizitka/varianti-peshore/`; faqja e parë është e njëjtë.
+
 ## Emblema (vula e rrumbullakët)
 
 `emblema/`: vula e avokatit, **ar mbi të zezë** si logoja origjinale e klientit, por e vizatuar e pastër: kolonat e gjykatës me Zonjën e Drejtësisë (peshore dhe shpatë) në mes, dafina, monogrami BB poshtë, "LL.M. Blerim Bala".
