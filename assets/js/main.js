@@ -467,6 +467,14 @@
     /* correct against the real rendered width (per-letter spans space differently) */
     var target = footGiant.clientWidth - px * 2 - 2, real = span.getBoundingClientRect().width;
     if (real > 0) footGiant.style.fontSize = (r.fs * Math.min(1.2, target / real)) + "px";
+    /* designer credit: half the giant name, shrunk if it would not fit */
+    var cr = $("#foot-credit");
+    if (cr) {
+      var half = parseFloat(footGiant.style.fontSize) / 2;
+      cr.style.fontSize = half + "px";
+      var w = cr.getBoundingClientRect().width;
+      if (w > target) cr.style.fontSize = (half * target / w) + "px";
+    }
   }
 
   /* ------------------------------------------------- scroll-linked FX */
