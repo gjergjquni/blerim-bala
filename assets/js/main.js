@@ -116,7 +116,7 @@
     if (!mobile) { /* never let the portrait reach the headline block */
       var right = 0;
       $$(".hero-block > *").forEach(function (c) { right = Math.max(right, c.getBoundingClientRect().right); });
-      cap = Math.min(cap, (vw * 0.96 - right - 32) / (1254 / 1207));
+      cap = Math.min(cap, (vw * 0.96 - right - 32) / (1007 / 1285));
     }
     root.style.setProperty("--photo-h", Math.round(Math.max(mobile ? 160 : 320, Math.min(cap, room))) + "px");
   }
