@@ -829,3 +829,14 @@ html.light .map-card { box-shadow: 0 24px 60px rgba(20, 37, 54, .16); }
 .foot-credit a:hover, .foot-credit a:focus-visible { background: var(--ivory); color: var(--navy); border-color: var(--ivory); }
 .foot-credit a:hover svg, .foot-credit a:focus-visible svg { transform: translate(.08em, -.08em); }
 .foot-credit a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* phones: the process cards are pinned and slide sideways while scrolling */
+@media (max-width: 760px) {
+  html.hs #bashkepunimi > .wrap { position: sticky; overflow: hidden; overflow: clip; }
+  html.hs #process-list { overflow: visible; scroll-snap-type: none; will-change: transform; }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  #process-list { margin-top: 22px; }
+  #process-list li { padding: 16px 18px 18px; }
+  #process-list .step-num { font-size: 54px; margin-bottom: 10px; }
+}

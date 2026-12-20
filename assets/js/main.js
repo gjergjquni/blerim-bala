@@ -236,7 +236,7 @@
     try { localStorage.setItem("bb-lang", lang); } catch (e) {}
     root.classList.add("leaving");
     setTimeout(function () {
-      applyI18n(); fitFooter();
+      applyI18n(); fitFooter(); setupHScroll(); onScroll();
       window.scrollBy(0, 0);
       root.classList.remove("leaving");
     }, reduceMotion ? 0 : 720);
@@ -477,6 +477,27 @@
     }
   }
 
+  /* ------------- phones: process cards slide sideways as the page scrolls */
+  var hs = null;
+  function setupHScroll() {
+    var sec = $("#bashkepunimi"), list = $("#process-list");
+    if (!sec || !list) return;
+    var wrap = $(".wrap", sec);
+    root.classList.remove("hs"); hs = null;
+    sec.style.height = ""; wrap.style.top = ""; list.style.transform = "";
+    if (window.innerWidth > 760 || reduceMotion || !list.children.length) return;
+    root.classList.add("hs");
+    var hdrH = parseFloat(getComputedStyle(root).getPropertyValue("--hdr")) || 64;
+    var stick = hdrH + 8;
+    var last = list.lastElementChild;
+    var lr = list.getBoundingClientRect();
+    var travel = last.getBoundingClientRect().right - (lr.right - parseFloat(getComputedStyle(list).paddingRight));
+    if (travel <= 0 || wrap.offsetHeight > window.innerHeight - stick) { root.classList.remove("hs"); return; }
+    sec.style.height = (sec.offsetHeight + travel) + "px";
+    wrap.style.top = stick + "px";
+    hs = { sec: sec, list: list, travel: travel, stick: stick, pad: parseFloat(getComputedStyle(sec).paddingTop) };
+  }
+
   /* ------------------------------------------------- scroll-linked FX */
   var ticking = false;
   var mCta = $(".m-cta"), contactSec = $("#kontakti");
@@ -484,6 +505,14 @@
     ticking = false;
     var y = window.scrollY, vh = window.innerHeight;
     hdr.classList.toggle("is-solid", y > hero.offsetHeight - 76);
+    var pinned = false;
+    if (hs) {
+      var hsr = hs.sec.getBoundingClientRect();
+      var hp = (hs.stick - (hsr.top + hs.pad)) / hs.travel;
+      pinned = hsr.top + hs.pad <= hs.stick + 1 && hsr.bottom > vh * 0.6;
+      hp = Math.max(0, Math.min(1, hp));
+      hs.list.style.transform = "translate3d(" + (-hp * hs.travel).toFixed(1) + "px,0,0)";
+    }
 
     if (mWords.length) {
       var r = $("#manifesto").getBoundingClientRect();
@@ -491,7 +520,7 @@
       var n = reduceMotion ? mWords.length : Math.round(Math.max(0, Math.min(1, p)) * mWords.length);
       mWords.forEach(function (w, i) { w.classList.toggle("on", i < n); });
     }
-    if (mCta) mCta.classList.toggle("is-on", y > vh * 0.85 && contactSec.getBoundingClientRect().top > vh * 0.5);
+    if (mCta) mCta.classList.toggle("is-on", !pinned && y > vh * 0.85 && contactSec.getBoundingClientRect().top > vh * 0.5);
     var win = bandTrack.parentNode.parentNode.getBoundingClientRect();
     if (win.bottom > 0 && win.top < vh) {
       var q = (vh - win.top) / (vh + win.height);
@@ -546,7 +575,7 @@
   var resizeT;
   window.addEventListener("resize", function () {
     clearTimeout(resizeT);
-    resizeT = setTimeout(function () { fitScenes(); fitFooter(); onScroll(); if (menuOpen && innerWidth > 1180) setMenu(false); }, 120);
+    resizeT = setTimeout(function () { fitScenes(); fitFooter(); setupHScroll(); onScroll(); if (menuOpen && innerWidth > 1180) setMenu(false); }, 120);
   });
 
   function start() {
@@ -555,7 +584,7 @@
     onScroll();
   }
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
-    fitScenes(); fitFooter();
+    fitScenes(); fitFooter(); setupHScroll();
     if (!root.classList.contains("intro")) { start(); return; }
     var counter = $(".ic-count b"), t0 = performance.now(), D = 1000;
     (function tick(now) {
